@@ -436,6 +436,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       MoveId.FOCUS_BLAST,
       MoveId.SMACK_DOWN,
       MoveId.RETALIATE,
+      MoveId.DUAL_CHOP,
       MoveId.LASH_OUT,
       MoveId.UPPER_HAND,
     ],
@@ -1160,10 +1161,12 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       [13, MoveId.HEADBUTT],
       [18, MoveId.HYPER_FANG],
       [23, MoveId.YAWN],
+      [25, MoveId.WATER_PULSE],
       [28, MoveId.CRUNCH],
       [33, MoveId.TAKE_DOWN],
       [38, MoveId.SUPER_FANG],
       [43, MoveId.SWORDS_DANCE],
+      [45, MoveId.AQUA_TAIL],
       [48, MoveId.AMNESIA],
       [53, MoveId.SUPERPOWER],
       [58, MoveId.CURSE],
@@ -1332,6 +1335,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       MoveId.THROAT_CHOP,
       MoveId.POUNCE,
       MoveId.TRAILBLAZE,
+      MoveId.NIGHT_SLASH,
     ],
   };
   generationFourSpeciesData[SpeciesId.SHINX] = {
@@ -1439,6 +1443,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       MoveId.RISING_VOLTAGE,
       MoveId.TERA_BLAST,
       MoveId.TRAILBLAZE,
+      MoveId.NIGHT_SLASH,
     ],
   };
   generationFourSpeciesData[SpeciesId.LUXIO] = {
@@ -3947,7 +3952,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     ],
     passives: {
       0: AbilityId.ADAPTABILITY,
-      1: AbilityId.SUPER_LUCK,
+      1: AbilityId.LONG_REACH,
     },
     levelMoves: [
       [RELEARN_MOVE, MoveId.MACH_PUNCH],
@@ -4203,6 +4208,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       MoveId.PLAY_ROUGH,
       MoveId.CONFIDE,
       MoveId.TERA_BLAST,
+      MoveId.NIGHT_SLASH,
     ],
   };
   generationFourSpeciesData[SpeciesId.PURUGLY] = {
@@ -4501,6 +4507,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       MoveId.TERA_BLAST,
       MoveId.TRAILBLAZE,
       MoveId.TEMPER_FLARE,
+      MoveId.NIGHT_SLASH,
     ],
   };
   generationFourSpeciesData[SpeciesId.SKUNTANK] = {
@@ -5386,8 +5393,8 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       [30, MoveId.SLASH],
       [36, MoveId.DRAGON_CLAW],
       [42, MoveId.DIG],
-      [48, MoveId.TAKE_DOWN],
-      [54, MoveId.SANDSTORM],
+      [48, MoveId.SANDSTORM],
+      [54, MoveId.TAKE_DOWN],
       [60, MoveId.DRAGON_RUSH],
     ],
     tms: [
@@ -5496,11 +5503,11 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       [34, MoveId.SLASH],
       [42, MoveId.DRAGON_CLAW],
       [50, MoveId.DIG],
-      [58, MoveId.TAKE_DOWN],
-      [66, MoveId.SANDSTORM],
+      [58, MoveId.SANDSTORM],
+      [66, MoveId.TAKE_DOWN],
       [74, MoveId.DRAGON_RUSH],
     ],
-    tms: [MoveId.CRUNCH, MoveId.POWER_GEM, MoveId.BREAKING_SWIPE],
+    tms: [MoveId.CRUNCH, MoveId.POWER_GEM, MoveId.DUAL_CHOP, MoveId.BREAKING_SWIPE],
   };
   generationFourSpeciesData[SpeciesId.GARCHOMP] = {
     species: new PokemonSpecies({
@@ -5582,9 +5589,9 @@ export function initGenerationFour(): SpeciesDataMapConfig {
           type2: null,
           height: 1.9,
           weight: 99,
-          ability1: AbilityId.ROUGH_SKIN,
+          ability1: AbilityId.LEVITATE,
           ability2: AbilityId.NONE,
-          abilityHidden: AbilityId.ROUGH_SKIN,
+          abilityHidden: AbilityId.LEVITATE,
           baseTotal: 700,
           baseHp: 108,
           baseAtk: 130,
@@ -5620,7 +5627,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     passives: {
       0: AbilityId.ARENA_TRAP,
       1: AbilityId.MOLD_BREAKER,
-      2: AbilityId.LEVITATE,
+      2: AbilityId.INTIMIDATE,
     },
     levelMoves: [
       [RELEARN_MOVE, MoveId.DRAGON_PULSE],
@@ -5637,9 +5644,10 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       [34, MoveId.SLASH],
       [42, MoveId.DRAGON_CLAW],
       [50, MoveId.DIG],
-      [58, MoveId.TAKE_DOWN],
-      [66, MoveId.SANDSTORM],
-      [75, MoveId.DRAGON_RUSH],
+      [58, MoveId.SANDSTORM],
+      [66, MoveId.TAKE_DOWN],
+      [72, MoveId.EARTH_POWER],
+      [82, MoveId.DRAGON_RUSH],
     ],
     tms: [
       MoveId.SURF,
@@ -5651,6 +5659,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       MoveId.POISON_JAB,
       MoveId.AQUA_TAIL,
       MoveId.GIGA_IMPACT,
+      MoveId.DUAL_CHOP,
       MoveId.BRUTAL_SWING,
       MoveId.STOMPING_TANTRUM,
       MoveId.LIQUIDATION,
@@ -5927,6 +5936,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       MoveId.RETALIATE,
       MoveId.BULLDOZE,
       MoveId.WORK_UP,
+      MoveId.DUAL_CHOP,
       MoveId.CONFIDE,
       MoveId.POWER_UP_PUNCH,
       MoveId.COACHING,
@@ -6014,9 +6024,9 @@ export function initGenerationFour(): SpeciesDataMapConfig {
           type2: PokemonType.STEEL,
           height: 1.3,
           weight: 49.4,
-          ability1: AbilityId.INNER_FOCUS,
-          ability2: AbilityId.INNER_FOCUS,
-          abilityHidden: AbilityId.INNER_FOCUS,
+          ability1: AbilityId.AURA_GUARD,
+          ability2: AbilityId.AURA_GUARD,
+          abilityHidden: AbilityId.AURA_GUARD,
           baseTotal: 625,
           baseHp: 70,
           baseAtk: 100,
@@ -6051,7 +6061,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     passives: {
       0: AbilityId.MINDS_EYE,
       1: AbilityId.MINDS_EYE,
-      2: AbilityId.MEGA_LAUNCHER,
+      2: AbilityId.NEUROFORCE,
     },
     levelMoves: [
       [RELEARN_MOVE, MoveId.DARK_PULSE],
@@ -6378,6 +6388,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       MoveId.INFESTATION,
       MoveId.SKITTER_SMACK,
       MoveId.TERA_BLAST,
+      MoveId.NIGHT_SLASH,
     ],
   };
   generationFourSpeciesData[SpeciesId.DRAPION] = {
@@ -6508,6 +6519,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       [40, MoveId.NASTY_PLOT],
       [44, MoveId.SLUDGE_BOMB],
       [48, MoveId.BELCH],
+      [52, MoveId.CLOSE_COMBAT],
     ],
     tms: [
       MoveId.MEGA_PUNCH,
@@ -6585,6 +6597,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       MoveId.RETALIATE,
       MoveId.BULLDOZE,
       MoveId.WORK_UP,
+      MoveId.DUAL_CHOP,
       MoveId.CONFIDE,
       MoveId.VENOM_DRENCH,
       MoveId.POWER_UP_PUNCH,
@@ -6643,6 +6656,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       [42, MoveId.NASTY_PLOT],
       [48, MoveId.SLUDGE_BOMB],
       [54, MoveId.BELCH],
+      [60, MoveId.CLOSE_COMBAT],
     ],
     tms: [
       MoveId.SWORDS_DANCE,
@@ -6910,7 +6924,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       [53, MoveId.BOUNCE],
       [56, MoveId.SILVER_WIND],
       [59, MoveId.TAILWIND],
-      [66, MoveId.SOAK],
+      [66, MoveId.HYDRO_PUMP],
     ],
     tms: [MoveId.HYPER_BEAM, MoveId.ENCORE, MoveId.AIR_SLASH, MoveId.GIGA_IMPACT],
   };
@@ -7325,6 +7339,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       MoveId.FOCUS_BLAST,
       MoveId.ICE_SPINNER,
       MoveId.CHILLING_WATER,
+      MoveId.NIGHT_SLASH,
     ],
   };
   generationFourSpeciesData[SpeciesId.MAGNEZONE] = {
@@ -7818,6 +7833,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       MoveId.CRUNCH,
       MoveId.GIGA_IMPACT,
       MoveId.DUAL_WINGBEAT,
+      MoveId.NIGHT_SLASH,
     ],
   };
   generationFourSpeciesData[SpeciesId.LEAFEON] = {
@@ -8299,11 +8315,13 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       MoveId.RETALIATE,
       MoveId.BULLDOZE,
       MoveId.WORK_UP,
+      MoveId.DUAL_CHOP,
       MoveId.POWER_UP_PUNCH,
       MoveId.SOLAR_BLADE,
       MoveId.THROAT_CHOP,
       MoveId.COACHING,
       MoveId.UPPER_HAND,
+      MoveId.NIGHT_SLASH,
     ],
   };
   generationFourSpeciesData[SpeciesId.PROBOPASS] = {
@@ -8336,6 +8354,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     evolutions: [],
     passives: AbilityId.LEVITATE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.FLASH_CANNON],
       [RELEARN_MOVE, MoveId.GRAVITY],
       [RELEARN_MOVE, MoveId.MAGNET_RISE],
       [RELEARN_MOVE, MoveId.WIDE_GUARD],
@@ -8886,7 +8905,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     starterCost: 5,
     evolutions: [],
     eggTier: EggTier.EPIC,
-    passives: AbilityId.MAGIC_BOUNCE,
+    passives: AbilityId.AURA_GUARD,
     levelMoves: [
       [RELEARN_MOVE, MoveId.SHADOW_BALL], // TM
       [RELEARN_MOVE, MoveId.SNORE],
@@ -9885,6 +9904,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       MoveId.TERA_BLAST,
       MoveId.POUNCE,
       MoveId.HARD_PRESS,
+      MoveId.FIRST_IMPRESSION,
     ],
   };
   generationFourSpeciesData[SpeciesId.REGIGIGAS] = {

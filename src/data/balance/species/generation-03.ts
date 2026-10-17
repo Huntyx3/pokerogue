@@ -146,6 +146,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       MoveId.TERA_BLAST,
       MoveId.TRAILBLAZE,
       MoveId.UPPER_HAND,
+      MoveId.NIGHT_SLASH,
     ],
   };
   generationThreeSpeciesData[SpeciesId.GROVYLE] = {
@@ -344,6 +345,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       MoveId.CROSS_POISON,
       MoveId.HONE_CLAWS,
       MoveId.BULLDOZE,
+      MoveId.DUAL_CHOP,
       MoveId.THROAT_CHOP,
       MoveId.BRUTAL_SWING,
       MoveId.SCALE_SHOT,
@@ -463,6 +465,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       MoveId.CONFIDE,
       MoveId.TERA_BLAST,
       MoveId.TEMPER_FLARE,
+      MoveId.NIGHT_SLASH,
     ],
   };
   generationThreeSpeciesData[SpeciesId.COMBUSKEN] = {
@@ -534,6 +537,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       MoveId.VACUUM_WAVE,
       MoveId.FOCUS_BLAST,
       MoveId.LOW_SWEEP,
+      MoveId.DUAL_CHOP,
       MoveId.POWER_UP_PUNCH,
       MoveId.COACHING,
     ],
@@ -951,8 +955,8 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       }),
     ],
     passives: {
-      0: AbilityId.NO_GUARD,
-      1: AbilityId.DRIZZLE,
+      0: AbilityId.REGENERATOR,
+      1: AbilityId.REGENERATOR,
     },
     levelMoves: [
       [RELEARN_MOVE, MoveId.SURF],
@@ -2013,6 +2017,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       MoveId.GRASSY_GLIDE,
       MoveId.TERA_BLAST,
       MoveId.TRAILBLAZE,
+      MoveId.NIGHT_SLASH,
     ],
   };
   generationThreeSpeciesData[SpeciesId.NUZLEAF] = {
@@ -3289,6 +3294,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       MoveId.THROAT_CHOP,
       MoveId.TERA_BLAST,
       MoveId.CHILLING_WATER,
+      MoveId.NIGHT_SLASH,
     ],
   };
   generationThreeSpeciesData[SpeciesId.VIGOROTH] = {
@@ -3329,8 +3335,8 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       [9, MoveId.UPROAR],
       [14, MoveId.HEADBUTT],
       [17, MoveId.ENDURE],
-      [23, MoveId.SLASH],
-      [27, MoveId.CHIP_AWAY],
+      [23, MoveId.CHIP_AWAY],
+      [27, MoveId.SLASH],
       [30, MoveId.THROAT_CHOP],
       [33, MoveId.COUNTER],
       [37, MoveId.FOCUS_PUNCH],
@@ -3512,6 +3518,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       MoveId.CONFIDE,
       MoveId.SKITTER_SMACK,
       MoveId.TERA_BLAST,
+      MoveId.NIGHT_SLASH,
     ],
   };
   generationThreeSpeciesData[SpeciesId.NINJASK] = {
@@ -4699,6 +4706,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       MoveId.LASH_OUT,
       MoveId.POLTERGEIST,
       MoveId.TERA_BLAST,
+      MoveId.NIGHT_SLASH,
     ],
   };
   generationThreeSpeciesData[SpeciesId.MAWILE] = {
@@ -6417,6 +6425,8 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       MoveId.ZEN_HEADBUTT,
       MoveId.BULLDOZE,
       MoveId.BODY_PRESS,
+      MoveId.CORROSIVE_GAS,
+      MoveId.SKITTER_SMACK,
     ],
   };
   generationThreeSpeciesData[SpeciesId.CARVANHA] = {
@@ -6654,6 +6664,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       MoveId.GIGA_IMPACT,
       MoveId.AVALANCHE,
       MoveId.BULLDOZE,
+      MoveId.NIGHT_SLASH,
     ],
   };
   generationThreeSpeciesData[SpeciesId.WAILMER] = {
@@ -7611,6 +7622,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       MoveId.CONFIDE,
       MoveId.SCORCHING_SANDS,
       MoveId.TERA_BLAST,
+      MoveId.FIRST_IMPRESSION,
     ],
   };
   generationThreeSpeciesData[SpeciesId.VIBRAVA] = {
@@ -8394,6 +8406,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       MoveId.THROAT_CHOP,
       MoveId.TERA_BLAST,
       MoveId.UPPER_HAND,
+      MoveId.NIGHT_SLASH,
     ],
   };
   generationThreeSpeciesData[SpeciesId.SEVIPER] = {
@@ -8534,6 +8547,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       MoveId.TERA_BLAST,
       MoveId.POUNCE,
       MoveId.TRAILBLAZE,
+      MoveId.NIGHT_SLASH,
     ],
   };
   generationThreeSpeciesData[SpeciesId.LUNATONE] = {
@@ -9093,6 +9107,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       MoveId.LIQUIDATION,
       MoveId.TERA_BLAST,
       MoveId.CHILLING_WATER,
+      MoveId.NIGHT_SLASH,
     ],
   };
   generationThreeSpeciesData[SpeciesId.CRAWDAUNT] = {
@@ -10324,6 +10339,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       MoveId.CONFIDE,
       MoveId.POWER_UP_PUNCH,
       MoveId.TERA_BLAST,
+      MoveId.FIRST_IMPRESSION,
     ],
   };
   generationThreeSpeciesData[SpeciesId.SHUPPET] = {
@@ -11112,9 +11128,9 @@ export function initGenerationThree(): SpeciesDataMapConfig {
           type2: PokemonType.GHOST,
           height: 1.2,
           weight: 49,
-          ability1: AbilityId.SUPER_LUCK,
-          ability2: AbilityId.SUPER_LUCK,
-          abilityHidden: AbilityId.SUPER_LUCK,
+          ability1: AbilityId.SHARPNESS,
+          ability2: AbilityId.SHARPNESS,
+          abilityHidden: AbilityId.SHARPNESS,
           baseTotal: 565,
           baseHp: 65,
           baseAtk: 154,
@@ -11151,7 +11167,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
     passives: {
       0: AbilityId.TOUGH_CLAWS,
       1: AbilityId.SHADOW_SHIELD,
-      2: AbilityId.SHARPNESS,
+      2: AbilityId.SUPER_LUCK,
     },
     levelMoves: [
       [RELEARN_MOVE, MoveId.PLAY_ROUGH], // TM
@@ -11267,6 +11283,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       MoveId.THROAT_CHOP,
       MoveId.BRUTAL_SWING,
       MoveId.TERA_BLAST,
+      MoveId.NIGHT_SLASH,
     ],
   };
   generationThreeSpeciesData[SpeciesId.WYNAUT] = {
@@ -11513,7 +11530,6 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       [EVOLVE_MOVE, MoveId.FREEZE_DRY],
       [1, MoveId.LEER],
       [1, MoveId.POWDER_SNOW],
-      [1, MoveId.ICE_BALL],
       [1, MoveId.ASTONISH],
       [5, MoveId.DOUBLE_TEAM],
       [10, MoveId.ICE_SHARD],
@@ -12447,6 +12463,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       [RELEARN_MOVE, MoveId.THUNDER_FANG],
       [RELEARN_MOVE, MoveId.FIRE_FANG],
       [EVOLVE_MOVE, MoveId.FLY],
+      [1, MoveId.SLASH],
       [1, MoveId.LEER],
       [1, MoveId.EMBER],
       [1, MoveId.RAGE],

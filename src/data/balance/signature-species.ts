@@ -1,8 +1,6 @@
 import { SpeciesId } from "#enums/species-id";
 
-export type SignatureSpecies = {
-  [key in string]: (SpeciesId | SpeciesId[])[];
-};
+export type SignatureSpecies = Record<string, (SpeciesId | SpeciesId[])[]>;
 
 /**
  * The signature species for each Gym Leader, Elite Four member, and Champion.
