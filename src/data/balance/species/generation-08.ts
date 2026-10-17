@@ -5463,7 +5463,7 @@ export function initGenerationEight(): SpeciesDataMapConfig {
     }),
     starter: SpeciesId.MIME_JR,
     evolutions: [],
-    passives: AbilityId.PRANKSTER,
+    passives: AbilityId.SNOW_WARNING,
     levelMoves: [
       [RELEARN_MOVE, MoveId.LIGHT_SCREEN],
       [RELEARN_MOVE, MoveId.REFLECT],
@@ -11472,8 +11472,9 @@ export function initGenerationEight(): SpeciesDataMapConfig {
     }),
     starter: SpeciesId.MIME_JR,
     evolutions: [new SpeciesEvolution({ speciesId: SpeciesId.MR_RIME, level: 41 })],
-    passives: AbilityId.PRANKSTER,
+    passives: AbilityId.SNOW_WARNING,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.ICE_BEAM], // TM
       [RELEARN_MOVE, MoveId.LIGHT_SCREEN],
       [RELEARN_MOVE, MoveId.REFLECT],
       [RELEARN_MOVE, MoveId.SAFEGUARD],

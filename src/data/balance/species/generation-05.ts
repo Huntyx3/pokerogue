@@ -56,6 +56,8 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.EPIC,
     passives: AbilityId.SERENE_GRACE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.CHARGE_BEAM], // TM
+      [RELEARN_MOVE, MoveId.DAZZLING_GLEAM], // TM
       [1, MoveId.CONFUSION],
       [1, MoveId.QUICK_ATTACK],
       [1, MoveId.FOCUS_ENERGY],

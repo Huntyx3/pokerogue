@@ -99,7 +99,7 @@ export const FieryFalloutEncounter: MysteryEncounter = MysteryEncounterBuilder.w
             });
           },
         },
-        {
+        /*         {
           species: volcaronaSpecies,
           isBoss: false,
           gender: Gender.FEMALE,
@@ -111,9 +111,9 @@ export const FieryFalloutEncounter: MysteryEncounter = MysteryEncounterBuilder.w
               sourcePokemon: pokemon,
             });
           },
-        },
+        }, */
       ],
-      doubleBattle: true,
+      doubleBattle: false,
       disableSwitch: true,
     };
     encounter.enemyPartyConfigs = [config];
@@ -200,12 +200,12 @@ export const FieryFalloutEncounter: MysteryEncounter = MysteryEncounterBuilder.w
           move: new PokemonMove(MoveId.FIRE_SPIN),
           useMode: MoveUseMode.IGNORE_PP,
         },
-        {
+        /* {
           sourceBattlerIndex: BattlerIndex.ENEMY_2,
           targets: [BattlerIndex.PLAYER_2],
           move: new PokemonMove(MoveId.FIRE_SPIN),
           useMode: MoveUseMode.IGNORE_PP,
-        },
+        }, */
       );
       await initBattleWithEnemyConfig(globalScene.currentBattle.mysteryEncounter!.enemyPartyConfigs[0]);
     },

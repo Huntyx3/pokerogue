@@ -3,7 +3,7 @@ import { EvoCondKey, /*EvolutionItem,*/ SpeciesEvolution } from "#balance/pokemo
 import { GrowthRate } from "#data/exp";
 import {
   SpeciesFormChangeActiveTrigger,
-  SpeciesFormChangeItemTrigger,
+  //  SpeciesFormChangeItemTrigger,
   SpeciesFormChangeRevertWeatherFormTrigger,
   SpeciesFormChangeTimeOfDayTrigger,
   SpeciesFormChangeWeatherTrigger,
@@ -13,7 +13,7 @@ import { SpeciesFormChange, SpeciesFormChangeCondition } from "#data/pokemon-for
 import { PokemonForm, PokemonSpecies } from "#data/pokemon-species";
 import { AbilityId } from "#enums/ability-id";
 import { EggTier } from "#enums/egg-type";
-import { FormChangeItem } from "#enums/form-change-item";
+//import { FormChangeItem } from "#enums/form-change-item";
 import { MoveId } from "#enums/move-id";
 import { PokemonType } from "#enums/pokemon-type";
 import { SpeciesFormKey } from "#enums/species-form-key";
@@ -3179,7 +3179,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       weight: 24,
       ability1: AbilityId.TRUANT,
       ability2: AbilityId.NONE,
-      abilityHidden: AbilityId.RUN_AWAY,
+      abilityHidden: AbilityId.DEFEATIST,
       baseTotal: 280,
       baseHp: 60,
       baseAtk: 60,
@@ -3372,7 +3372,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       weight: 130.5,
       ability1: AbilityId.TRUANT,
       ability2: AbilityId.NONE,
-      abilityHidden: AbilityId.RUN_AWAY,
+      abilityHidden: AbilityId.DEFEATIST,
       baseTotal: 670,
       baseHp: 150,
       baseAtk: 160,
@@ -10992,6 +10992,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
     },
     levelMoves: [
       [EVOLVE_MOVE, MoveId.PSYBEAM],
+      [RELEARN_MOVE, MoveId.ENDURE], // TM
       [RELEARN_MOVE, MoveId.HEALING_WISH],
       [RELEARN_MOVE, MoveId.SYNCHRONOISE],
       [RELEARN_MOVE, MoveId.FLASH_CANNON],
@@ -14412,6 +14413,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
           catchRate: 3,
           baseFriendship: 0,
           baseExp: 300,
+          isStarterSelectable: true,
         }),
         new PokemonForm({
           formName: "Defense Forme",
@@ -14433,6 +14435,7 @@ export function initGenerationThree(): SpeciesDataMapConfig {
           catchRate: 3,
           baseFriendship: 0,
           baseExp: 300,
+          isStarterSelectable: true,
         }),
         new PokemonForm({
           formName: "Speed Forme",
@@ -14454,43 +14457,53 @@ export function initGenerationThree(): SpeciesDataMapConfig {
           catchRate: 3,
           baseFriendship: 0,
           baseExp: 300,
+          isStarterSelectable: true,
         }),
       ],
     }),
     starter: SpeciesId.DEOXYS,
     starterCost: 6,
     evolutions: [],
-    formChanges: [
+    /* formChanges: [
       new SpeciesFormChange({
         speciesId: SpeciesId.DEOXYS,
         preFormKey: "normal",
         evoFormKey: "attack",
-        trigger: new SpeciesFormChangeItemTrigger(FormChangeItem.SHARP_METEORITE),
+        trigger: new SpeciesFormChangeItemTrigger(
+          FormChangeItem.SHARP_METEORITE,
+        ),
         conditions: [],
       }),
       new SpeciesFormChange({
         speciesId: SpeciesId.DEOXYS,
         preFormKey: "normal",
         evoFormKey: "defense",
-        trigger: new SpeciesFormChangeItemTrigger(FormChangeItem.HARD_METEORITE),
+        trigger: new SpeciesFormChangeItemTrigger(
+          FormChangeItem.HARD_METEORITE,
+        ),
         conditions: [],
       }),
       new SpeciesFormChange({
         speciesId: SpeciesId.DEOXYS,
         preFormKey: "normal",
         evoFormKey: "speed",
-        trigger: new SpeciesFormChangeItemTrigger(FormChangeItem.SMOOTH_METEORITE),
+        trigger: new SpeciesFormChangeItemTrigger(
+          FormChangeItem.SMOOTH_METEORITE,
+        ),
         conditions: [],
       }),
-    ],
+    ], */
     eggTier: EggTier.EPIC,
     passives: {
       0: AbilityId.PROTEAN,
       1: AbilityId.ADAPTABILITY,
-      2: AbilityId.REGENERATOR,
+      2: AbilityId.RATTLED,
       3: AbilityId.SHADOW_SHIELD,
     },
     levelMoves: [
+      [RELEARN_MOVE, MoveId.CHARGE_BEAM], // TM
+      [RELEARN_MOVE, MoveId.AURA_SPHERE], // TM
+      [RELEARN_MOVE, MoveId.SHADOW_BALL], // TM
       [1, MoveId.WRAP],
       [1, MoveId.LEER],
       [1, MoveId.CONFUSION],

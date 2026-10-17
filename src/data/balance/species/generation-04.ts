@@ -470,6 +470,9 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     evolutions: [],
     passives: AbilityId.BATTLE_BOND,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.STONE_EDGE], // TM
+      [RELEARN_MOVE, MoveId.ROCK_SLIDE], // TM
+      [RELEARN_MOVE, MoveId.DRAIN_PUNCH], // TM
       [RELEARN_MOVE, MoveId.SLACK_OFF],
       [EVOLVE_MOVE, MoveId.CLOSE_COMBAT],
       [1, MoveId.SCRATCH],
@@ -1144,6 +1147,8 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     evolutions: [],
     passives: AbilityId.SAP_SIPPER,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.RETURN], // TM
+      [RELEARN_MOVE, MoveId.DOUBLE_EDGE], // TM
       [RELEARN_MOVE, MoveId.TAUNT],
       [EVOLVE_MOVE, MoveId.WATER_GUN],
       [1, MoveId.TACKLE],
@@ -1260,6 +1265,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     evolutions: [],
     passives: AbilityId.SHARPNESS,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.POWER_UP_PUNCH], // TM
       [EVOLVE_MOVE, MoveId.FURY_CUTTER],
       [1, MoveId.TACKLE],
       [1, MoveId.GROWL],
@@ -1513,6 +1519,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     evolutions: [],
     passives: AbilityId.SPEED_BOOST,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.ENDURE], // TM
       [RELEARN_MOVE, MoveId.ELECTRIC_TERRAIN],
       [1, MoveId.TACKLE],
       [1, MoveId.LEER],
@@ -1663,6 +1670,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     evolutions: [],
     passives: AbilityId.GRASSY_SURGE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.SLUDGE_BOMB], // TM
       [EVOLVE_MOVE, MoveId.GRASSY_TERRAIN],
       [1, MoveId.ABSORB],
       [1, MoveId.CHARM],
@@ -1844,6 +1852,9 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     evolutions: [],
     passives: AbilityId.ROCK_HEAD,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.POWER_UP_PUNCH], // TM
+      [RELEARN_MOVE, MoveId.TRAILBLAZE], // TM
+      [RELEARN_MOVE, MoveId.EARTHQUAKE], // TM
       [EVOLVE_MOVE, MoveId.ENDEAVOR],
       [1, MoveId.HEADBUTT],
       [1, MoveId.LEER],
@@ -2028,6 +2039,8 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     evolutions: [],
     passives: AbilityId.EARTH_EATER,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.FOUL_PLAY], // TM
+      [RELEARN_MOVE, MoveId.TRAILBLAZE], // TM
       [RELEARN_MOVE, MoveId.WIDE_GUARD],
       [EVOLVE_MOVE, MoveId.BLOCK],
       [1, MoveId.TACKLE],
@@ -2300,11 +2313,12 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     starter: SpeciesId.BURMY,
     evolutions: [],
     passives: {
-      0: AbilityId.STURDY,
-      1: AbilityId.STURDY,
-      2: AbilityId.STURDY,
+      0: AbilityId.TERA_SHELL,
+      1: AbilityId.TERA_SHELL,
+      2: AbilityId.WELL_BAKED_BODY,
     },
     levelMoves: [
+      [RELEARN_MOVE, MoveId.GIGA_DRAIN], // TM
       [EVOLVE_MOVE, MoveId.QUIVER_DANCE],
       [1, MoveId.TACKLE],
       [1, MoveId.PROTECT],
@@ -2330,6 +2344,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
         [47, MoveId.LEAF_STORM],
       ],
       sandy: [
+        [RELEARN_MOVE, MoveId.EARTHQUAKE], // TM
         [25, MoveId.ROCK_BLAST],
         [28, MoveId.HARDEN],
         [35, MoveId.EARTH_POWER],
@@ -2435,8 +2450,10 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     }),
     starter: SpeciesId.BURMY,
     evolutions: [],
-    passives: AbilityId.SPEED_BOOST,
+    passives: AbilityId.STURDY,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.GIGA_DRAIN], // TM
+      [RELEARN_MOVE, MoveId.ENERGY_BALL], // TM
       [EVOLVE_MOVE, MoveId.QUIVER_DANCE],
       [1, MoveId.TACKLE],
       [1, MoveId.PROTECT],
@@ -2718,8 +2735,10 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     starterCost: 2,
     evolutions: [],
     eggTier: EggTier.COMMON,
-    passives: AbilityId.HONEY_GATHER,
+    passives: AbilityId.HADRON_ENGINE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.CHARGE_BEAM], // TM
+      [RELEARN_MOVE, MoveId.THUNDERBOLT], // TM
       [1, MoveId.GROWL],
       [1, MoveId.THUNDER_SHOCK],
       [1, MoveId.BIDE],
@@ -2952,6 +2971,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     evolutions: [],
     passives: AbilityId.MOXIE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.POWER_UP_PUNCH], // TM
       [EVOLVE_MOVE, MoveId.CRUNCH],
       [1, MoveId.TACKLE],
       [1, MoveId.TAIL_WHIP],
@@ -3295,8 +3315,8 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     evolutions: [new SpeciesEvolution({ speciesId: SpeciesId.GASTRODON, level: 28 })],
     eggTier: EggTier.COMMON,
     passives: {
-      0: AbilityId.REGENERATOR,
-      1: AbilityId.REGENERATOR,
+      0: AbilityId.SAP_SIPPER,
+      1: AbilityId.SAP_SIPPER,
     },
     levelMoves: [
       [1, MoveId.WATER_GUN],
@@ -3450,10 +3470,11 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     starter: SpeciesId.SHELLOS,
     evolutions: [],
     passives: {
-      0: AbilityId.REGENERATOR,
-      1: AbilityId.REGENERATOR,
+      0: AbilityId.SAP_SIPPER,
+      1: AbilityId.SAP_SIPPER,
     },
     levelMoves: [
+      [RELEARN_MOVE, MoveId.ICE_BEAM], // TM
       [1, MoveId.WATER_GUN],
       [1, MoveId.MUD_SLAP],
       [2, MoveId.MUD_SPORT],
@@ -3690,6 +3711,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     evolutions: [],
     passives: AbilityId.MAGIC_GUARD,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.CHARGE_BEAM], // TM
       [EVOLVE_MOVE, MoveId.PHANTOM_FORCE],
       [1, MoveId.MINIMIZE],
       [1, MoveId.CONSTRICT],
@@ -4213,6 +4235,8 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     evolutions: [],
     passives: AbilityId.FUR_COAT,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.RETURN], // TM
+      [RELEARN_MOVE, MoveId.DOUBLE_EDGE], // TM
       [EVOLVE_MOVE, MoveId.SWAGGER],
       [1, MoveId.FAKE_OUT],
       [5, MoveId.SCRATCH],
@@ -4510,6 +4534,8 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     passives: AbilityId.NEUTRALIZING_GAS,
     levelMoves: [
       [EVOLVE_MOVE, MoveId.FLAMETHROWER],
+      [RELEARN_MOVE, MoveId.HONE_CLAWS], // TM
+      [RELEARN_MOVE, MoveId.GUNK_SHOT], // TM
       [1, MoveId.SCRATCH],
       [1, MoveId.POISON_GAS],
       [3, MoveId.FEINT],
@@ -4697,6 +4723,8 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     evolutions: [],
     passives: AbilityId.MIRROR_ARMOR,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.EARTHQUAKE], // TM
+      [RELEARN_MOVE, MoveId.IRON_HEAD], // TM
       [RELEARN_MOVE, MoveId.RAIN_DANCE],
       [EVOLVE_MOVE, MoveId.BLOCK],
       [1, MoveId.TACKLE],
@@ -4877,15 +4905,19 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       new SpeciesEvolution({
         speciesId: SpeciesId.MR_MIME,
         level: 27,
+        condition: { key: EvoCondKey.MOVE, move: MoveId.MOONBLAST },
       }),
       new SpeciesEvolution({
         speciesId: SpeciesId.GALAR_MR_MIME,
         level: 27,
+        condition: { key: EvoCondKey.MOVE, move: MoveId.FROST_BREATH },
       }),
     ],
     eggTier: EggTier.COMMON,
-    passives: AbilityId.PRANKSTER,
+    passives: AbilityId.DAZZLING,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.CHARGE_BEAM], // TM
+      [RELEARN_MOVE, MoveId.SIGNAL_BEAM], // TM
       [1, MoveId.POUND],
       [1, MoveId.CONFUSION],
       [1, MoveId.BARRIER],
@@ -5018,6 +5050,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     eggTier: EggTier.RARE,
     passives: AbilityId.HOSPITALITY,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.SHADOW_BALL], // TM
       [1, MoveId.POUND],
       [1, MoveId.COPYCAT],
       [4, MoveId.DEFENSE_CURL],
@@ -5120,6 +5153,8 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.PUNK_ROCK,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.HIDDEN_POWER], // TM
+      [RELEARN_MOVE, MoveId.ENDURE], // TM
       [1, MoveId.PECK],
       [1, MoveId.ROUND],
       [1, MoveId.CONFIDE],
@@ -5217,6 +5252,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     eggTier: EggTier.RARE,
     passives: AbilityId.VESSEL_OF_RUIN,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.PHANTOM_FORCE], // TM
       [1, MoveId.NIGHT_SHADE],
       [1, MoveId.CONFUSE_RAY],
       [1, MoveId.CURSE],
@@ -5339,6 +5375,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     eggTier: EggTier.RARE,
     passives: AbilityId.ARENA_TRAP,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.EARTHQUAKE], // TM
       [1, MoveId.TACKLE],
       [1, MoveId.SAND_TOMB],
       [6, MoveId.SAND_ATTACK],
@@ -5656,6 +5693,10 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     eggTier: EggTier.RARE,
     passives: AbilityId.RIPEN,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.POWER_UP_PUNCH], // TM
+      [RELEARN_MOVE, MoveId.TRAILBLAZE], // TM
+      [RELEARN_MOVE, MoveId.RETURN], // TM
+      [RELEARN_MOVE, MoveId.DOUBLE_EDGE], // TM
       [1, MoveId.TACKLE],
       [1, MoveId.METRONOME],
       [1, MoveId.ODOR_SLEUTH],
@@ -5801,6 +5842,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     eggTier: EggTier.RARE,
     passives: AbilityId.MINDS_EYE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.POWER_UP_PUNCH], // TM
       [1, MoveId.QUICK_ATTACK],
       [1, MoveId.FORESIGHT],
       [1, MoveId.ENDURE],
@@ -6092,6 +6134,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.UNAWARE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.STONE_EDGE], // TM
       [1, MoveId.SAND_ATTACK],
       [1, MoveId.TACKLE],
       [4, MoveId.BITE],
@@ -6254,6 +6297,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.SUPER_LUCK,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.SWORDS_DANCE], // TM
       [1, MoveId.POISON_STING],
       [1, MoveId.LEER],
       [1, MoveId.PURSUIT],
@@ -6444,6 +6488,8 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.MOXIE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.ASSURANCE], // TM
+      [RELEARN_MOVE, MoveId.GUNK_SHOT], // TM
       [1, MoveId.POISON_STING],
       [1, MoveId.ASTONISH],
       [3, MoveId.MUD_SLAP],
@@ -6639,7 +6685,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     starterCost: 2,
     evolutions: [],
     eggTier: EggTier.COMMON,
-    passives: AbilityId.ARENA_TRAP,
+    passives: AbilityId.POISON_HEAL,
     levelMoves: [
       [1, MoveId.BIND],
       [1, MoveId.VINE_WHIP],
@@ -6739,6 +6785,8 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.WATER_BUBBLE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.ICE_BEAM], // TM
+      [RELEARN_MOVE, MoveId.HYDRO_PUMP], // TM
       [1, MoveId.POUND],
       [6, MoveId.WATER_GUN],
       [10, MoveId.ATTRACT],
@@ -6903,6 +6951,8 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.UNAWARE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.ICE_BEAM], // TM
+      [RELEARN_MOVE, MoveId.AIR_SLASH], // TM
       [1, MoveId.TACKLE],
       [1, MoveId.BUBBLE],
       [3, MoveId.SUPERSONIC],
@@ -7001,6 +7051,9 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.SLUSH_RUSH,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.TRAILBLAZE], // TM
+      [RELEARN_MOVE, MoveId.SWORDS_DANCE], // TM
+      [RELEARN_MOVE, MoveId.ICE_SPINNER], // TM
       [1, MoveId.LEER],
       [1, MoveId.POWDER_SNOW],
       [4, MoveId.LEAFAGE],
@@ -7162,9 +7215,10 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     ],
     passives: {
       0: AbilityId.SLUSH_RUSH,
-      1: AbilityId.GRASSY_SURGE,
+      1: AbilityId.SLUSH_RUSH,
     },
     levelMoves: [
+      [RELEARN_MOVE, MoveId.EARTHQUAKE], // TM
       [RELEARN_MOVE, MoveId.ICE_HAMMER],
       [EVOLVE_MOVE, MoveId.ICE_PUNCH],
       [1, MoveId.LEER],
@@ -8709,6 +8763,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       5: AbilityId.HADRON_ENGINE,
     },
     levelMoves: [
+      [RELEARN_MOVE, MoveId.ENDURE], // TM
       [1, MoveId.DOUBLE_TEAM],
       [1, MoveId.ASTONISH],
       [5, MoveId.THUNDER_SHOCK],
@@ -8833,6 +8888,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     eggTier: EggTier.EPIC,
     passives: AbilityId.MAGIC_BOUNCE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.SHADOW_BALL], // TM
       [RELEARN_MOVE, MoveId.SNORE],
       [RELEARN_MOVE, MoveId.IRON_TAIL],
       [RELEARN_MOVE, MoveId.ROUND],
@@ -8977,8 +9033,9 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     starterCost: 5,
     evolutions: [],
     eggTier: EggTier.EPIC,
-    passives: AbilityId.MOODY,
+    passives: AbilityId.MAGIC_GUARD,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.SHADOW_BALL], // TM
       [RELEARN_MOVE, MoveId.SNORE],
       [RELEARN_MOVE, MoveId.IRON_TAIL],
       [RELEARN_MOVE, MoveId.LUCKY_CHANT],
@@ -9125,6 +9182,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     eggTier: EggTier.EPIC,
     passives: AbilityId.NEUROFORCE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.SHADOW_BALL], // TM
       [RELEARN_MOVE, MoveId.SELF_DESTRUCT],
       [RELEARN_MOVE, MoveId.SNORE],
       [RELEARN_MOVE, MoveId.SAFEGUARD],
@@ -9338,6 +9396,8 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       1: AbilityId.BERSERK,
     },
     levelMoves: [
+      [RELEARN_MOVE, MoveId.FLAMETHROWER], // TM
+      [RELEARN_MOVE, MoveId.FIRE_BLAST], // TM
       [1, MoveId.SCARY_FACE],
       [1, MoveId.METAL_CLAW],
       [8, MoveId.DRAGON_BREATH],
@@ -9860,6 +9920,11 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     eggTier: EggTier.LEGENDARY,
     passives: AbilityId.SCRAPPY,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.POWER_UP_PUNCH], // TM
+      [RELEARN_MOVE, MoveId.RETURN], // TM
+      [RELEARN_MOVE, MoveId.DOUBLE_EDGE], // TM
+      [RELEARN_MOVE, MoveId.EARTHQUAKE], // TM
+      [RELEARN_MOVE, MoveId.ROCK_POLISH], // TM
       [RELEARN_MOVE, MoveId.FIRE_PUNCH],
       [RELEARN_MOVE, MoveId.ICE_PUNCH],
       [RELEARN_MOVE, MoveId.THUNDER_PUNCH],
@@ -10041,8 +10106,8 @@ export function initGenerationFour(): SpeciesDataMapConfig {
         speciesId: SpeciesId.GIRATINA,
         preFormKey: "altered",
         evoFormKey: SpeciesFormKey.ORIGIN,
-        trigger: new SpeciesFormChangeItemTrigger(FormChangeItem.GRISEOUS_CORE),
-        conditions: [],
+        trigger: new SpeciesFormChangeTimeOfDayTrigger(TimeOfDay.DAWN, TimeOfDay.DAY, TimeOfDay.DUSK, TimeOfDay.NIGHT),
+        conditions: [new SpeciesFormChangeCondition(p => p.level >= 58)],
       }),
     ],
     eggTier: EggTier.LEGENDARY,
@@ -10051,6 +10116,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       1: AbilityId.SHADOW_SHIELD,
     },
     levelMoves: [
+      [RELEARN_MOVE, MoveId.DRAGON_CLAW], // TM
       [1, MoveId.SCARY_FACE],
       [1, MoveId.DRAGON_BREATH],
       [1, MoveId.SHADOW_SNEAK],
@@ -10189,6 +10255,9 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     eggTier: EggTier.EPIC,
     passives: AbilityId.SHADOW_SHIELD,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.SHADOW_BALL], // TM
+      [RELEARN_MOVE, MoveId.CHARGE_BEAM], // TM
+      [RELEARN_MOVE, MoveId.DAZZLING_GLEAM], // TM
       [1, MoveId.CONFUSION],
       [1, MoveId.DOUBLE_TEAM],
       [6, MoveId.MIST],
@@ -10307,6 +10376,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     eggTier: EggTier.EPIC,
     passives: AbilityId.SIMPLE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.ENDURE], // TM
       [1, MoveId.SUPERSONIC],
       [1, MoveId.BUBBLE],
       [1, MoveId.WATER_SPORT],
@@ -10413,6 +10483,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     eggTier: EggTier.EPIC,
     passives: AbilityId.PRIMORDIAL_SEA,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.ICE_BEAM], // TM
       [1, MoveId.SUPERSONIC],
       [1, MoveId.BUBBLE],
       [1, MoveId.WATER_SPORT],
@@ -10783,8 +10854,8 @@ export function initGenerationFour(): SpeciesDataMapConfig {
         speciesId: SpeciesId.SHAYMIN,
         preFormKey: "land",
         evoFormKey: "sky",
-        trigger: new SpeciesFormChangeItemTrigger(FormChangeItem.GRACIDEA),
-        conditions: [],
+        trigger: new SpeciesFormChangeTimeOfDayTrigger(TimeOfDay.DAWN, TimeOfDay.DAY, TimeOfDay.DUSK, TimeOfDay.NIGHT),
+        conditions: [new SpeciesFormChangeCondition(p => p.level >= 50)],
       }),
     ],
     eggTier: EggTier.EPIC,
@@ -10952,6 +11023,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
           catchRate: 3,
           baseFriendship: 0,
           baseExp: 360,
+          isStarterSelectable: true,
         }),
         new PokemonForm({
           formName: "Flying",
@@ -10973,6 +11045,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
           catchRate: 3,
           baseFriendship: 0,
           baseExp: 360,
+          isStarterSelectable: true,
         }),
         new PokemonForm({
           formName: "Poison",
@@ -10994,6 +11067,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
           catchRate: 3,
           baseFriendship: 0,
           baseExp: 360,
+          isStarterSelectable: true,
         }),
         new PokemonForm({
           formName: "Ground",
@@ -11015,6 +11089,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
           catchRate: 3,
           baseFriendship: 0,
           baseExp: 360,
+          isStarterSelectable: true,
         }),
         new PokemonForm({
           formName: "Rock",
@@ -11036,6 +11111,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
           catchRate: 3,
           baseFriendship: 0,
           baseExp: 360,
+          isStarterSelectable: true,
         }),
         new PokemonForm({
           formName: "Bug",
@@ -11057,6 +11133,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
           catchRate: 3,
           baseFriendship: 0,
           baseExp: 360,
+          isStarterSelectable: true,
         }),
         new PokemonForm({
           formName: "Ghost",
@@ -11078,6 +11155,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
           catchRate: 3,
           baseFriendship: 0,
           baseExp: 360,
+          isStarterSelectable: true,
         }),
         new PokemonForm({
           formName: "Steel",
@@ -11099,6 +11177,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
           catchRate: 3,
           baseFriendship: 0,
           baseExp: 360,
+          isStarterSelectable: true,
         }),
         new PokemonForm({
           formName: "Fire",
@@ -11120,6 +11199,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
           catchRate: 3,
           baseFriendship: 0,
           baseExp: 360,
+          isStarterSelectable: true,
         }),
         new PokemonForm({
           formName: "Water",
@@ -11141,6 +11221,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
           catchRate: 3,
           baseFriendship: 0,
           baseExp: 360,
+          isStarterSelectable: true,
         }),
         new PokemonForm({
           formName: "Grass",
@@ -11162,6 +11243,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
           catchRate: 3,
           baseFriendship: 0,
           baseExp: 360,
+          isStarterSelectable: true,
         }),
         new PokemonForm({
           formName: "Electric",
@@ -11183,6 +11265,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
           catchRate: 3,
           baseFriendship: 0,
           baseExp: 360,
+          isStarterSelectable: true,
         }),
         new PokemonForm({
           formName: "Psychic",
@@ -11204,6 +11287,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
           catchRate: 3,
           baseFriendship: 0,
           baseExp: 360,
+          isStarterSelectable: true,
         }),
         new PokemonForm({
           formName: "Ice",
@@ -11225,6 +11309,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
           catchRate: 3,
           baseFriendship: 0,
           baseExp: 360,
+          isStarterSelectable: true,
         }),
         new PokemonForm({
           formName: "Dragon",
@@ -11246,6 +11331,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
           catchRate: 3,
           baseFriendship: 0,
           baseExp: 360,
+          isStarterSelectable: true,
         }),
         new PokemonForm({
           formName: "Dark",
@@ -11267,6 +11353,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
           catchRate: 3,
           baseFriendship: 0,
           baseExp: 360,
+          isStarterSelectable: true,
         }),
         new PokemonForm({
           formName: "Fairy",
@@ -11288,6 +11375,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
           catchRate: 3,
           baseFriendship: 0,
           baseExp: 360,
+          isStarterSelectable: true,
         }),
       ],
     }),
@@ -11454,6 +11542,8 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       17: AbilityId.ADAPTABILITY,
     },
     levelMoves: [
+      [RELEARN_MOVE, MoveId.AURA_SPHERE], // TM
+      [RELEARN_MOVE, MoveId.CHARGE_BEAM], // TM
       [1, MoveId.SEISMIC_TOSS],
       [1, MoveId.QUICK_ATTACK],
       [1, MoveId.COSMIC_POWER],

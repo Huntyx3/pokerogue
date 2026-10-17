@@ -3143,6 +3143,9 @@ export function initGenerationTwo(): SpeciesDataMapConfig {
     evolutions: [],
     passives: AbilityId.SAP_SIPPER,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.TRAILBLAZE], // TM
+      [RELEARN_MOVE, MoveId.POWER_UP_PUNCH], // TM
+      [RELEARN_MOVE, MoveId.EARTHQUAKE], // TM
       [RELEARN_MOVE, MoveId.WOOD_HAMMER],
       [EVOLVE_MOVE, MoveId.SLAM],
       [1, MoveId.FAKE_TEARS],

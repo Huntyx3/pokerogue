@@ -11087,6 +11087,7 @@ export function initGenerationOne(): SpeciesDataMapConfig {
     ],
     passives: AbilityId.FRIEND_GUARD,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.TRAILBLAZE], // TM
       [EVOLVE_MOVE, MoveId.SOFT_BOILED],
       [1, MoveId.POUND],
       [1, MoveId.TAIL_WHIP],
@@ -12072,8 +12073,9 @@ export function initGenerationOne(): SpeciesDataMapConfig {
     }),
     starter: SpeciesId.MIME_JR,
     evolutions: [],
-    passives: AbilityId.PRANKSTER,
+    passives: AbilityId.DAZZLING,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.MYSTICAL_FIRE], // TM
       [EVOLVE_MOVE, MoveId.BARRIER],
       [1, MoveId.POUND],
       [1, MoveId.CONFUSION],
