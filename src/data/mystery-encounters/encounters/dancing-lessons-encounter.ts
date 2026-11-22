@@ -5,7 +5,7 @@ import { EncounterBattleAnim } from "#data/battle-anims";
 //import { modifierTypes } from "#data/data-lists";
 import { BattlerIndex } from "#enums/battler-index";
 import { BattlerTagType } from "#enums/battler-tag-type";
-import { BiomeId } from "#enums/biome-id";
+//import { BiomeId } from "#enums/biome-id";
 import { EncounterAnim } from "#enums/encounter-anims";
 import { ModifierTier } from "#enums/modifier-tier";
 import { MoveId } from "#enums/move-id";
@@ -42,12 +42,12 @@ import { PokemonData } from "#system/pokemon-data";
 import type { OptionSelectItem } from "#types/ui-types";
 import { randSeedInt } from "#utils/common";
 import { groupStatChange } from "#utils/stat-change";
-import { randSeedInt } from "#utils/common";
 import i18next from "i18next";
 
 /** the i18n namespace for this encounter */
 const namespace = "mysteryEncounters/dancingLessons";
 
+/*
 // Fire form
 const BAILE_STYLE_BIOMES: readonly BiomeId[] = [BiomeId.TEMPLE, BiomeId.TALL_GRASS];
 
@@ -59,7 +59,7 @@ const PAU_STYLE_BIOMES: readonly BiomeId[] = [BiomeId.ISLAND, BiomeId.RUINS];
 
 // Ghost form
 const SENSU_STYLE_BIOMES: readonly BiomeId[] = [BiomeId.GRAVEYARD, BiomeId.BADLANDS];
-
+*/
 /**
  * Dancing Lessons encounter.
  * @see {@link https://github.com/pagefaultgames/pokerogue/issues/3823 | GitHub Issue #3823}
@@ -111,7 +111,7 @@ export const DancingLessonsEncounter: MysteryEncounter = MysteryEncounterBuilder
 
     // Set the form index based on the biome
     // Picks a random form if none is specified for the current biome
-    const currentBiome = globalScene.arena.biomeId;
+    //const currentBiome = globalScene.arena.biomeId;
     /*if (BAILE_STYLE_BIOMES.includes(currentBiome)) {
       enemyPokemon.formIndex = 0;
     } else if (POM_POM_STYLE_BIOMES.includes(currentBiome)) {
