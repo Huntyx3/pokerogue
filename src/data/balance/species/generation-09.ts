@@ -695,7 +695,7 @@ export function initGenerationNine(): SpeciesDataMapConfig {
       new SpeciesFormEvolution({
         speciesId: SpeciesId.OINKOLOGNE,
         preFormKey: "",
-        evoFormKey: "",
+        evoFormKey: "male",
         level: 22,
         condition: { key: EvoCondKey.GENDER, gender: Gender.MALE },
       }),
@@ -6353,6 +6353,7 @@ export function initGenerationNine(): SpeciesDataMapConfig {
       MoveId.TERA_BLAST,
       MoveId.CHILLING_WATER,
       MoveId.DRAGON_CHEER,
+      MoveId.MUD_SHOT,
     ],
   };
   generationNineSpeciesData[SpeciesId.ANNIHILAPE] = {
