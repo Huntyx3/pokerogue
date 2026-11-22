@@ -195,6 +195,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.MULTISCALE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.ENDURE],
       [1, MoveId.TACKLE],
       [4, MoveId.LEER],
       [5, MoveId.VINE_WHIP],

@@ -1,4 +1,4 @@
-import { timedEventManager } from "#app/global-event-manager";
+//import { timedEventManager } from "#app/global-event-manager";
 import { globalScene } from "#app/global-scene";
 import { speciesDataRegistry } from "#app/global-species-data-registry";
 import { modifierTypes } from "#data/data-lists";
@@ -282,9 +282,9 @@ function initGreatModifierPool() {
       modifierTypes.MAP,
       () => (globalScene.gameMode.isClassic && globalScene.currentBattle.waveIndex < 180 ? 2 : 0),
       2,
-    ),*/
+    ),
     new WeightedModifierType(modifierTypes.SOOTHE_BELL, timedEventManager.isSootheBellBoosted() ? 3 : 2),
-    new WeightedModifierType(modifierTypes.TM_GREAT, 3),
+    new WeightedModifierType(modifierTypes.TM_GREAT, 3),*/
     new WeightedModifierType(
       modifierTypes.MEMORY_MUSHROOM,
       () => {
