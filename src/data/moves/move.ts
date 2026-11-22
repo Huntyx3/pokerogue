@@ -921,7 +921,11 @@ export abstract class Move implements Localizable {
       case MoveFlags.IGNORE_ABILITIES:
         if (user.hasAbilityWithAttr("MoveAbilityBypassAbAttr")) {
           const abilityEffectsIgnored = new BooleanHolder(false);
-          applyAbAttrs("MoveAbilityBypassAbAttr", { pokemon: user, cancelled: abilityEffectsIgnored, move: this });
+          applyAbAttrs("MoveAbilityBypassAbAttr", {
+            pokemon: user,
+            cancelled: abilityEffectsIgnored,
+            move: this,
+          });
           if (abilityEffectsIgnored.value) {
             return true;
           }
@@ -1136,7 +1140,10 @@ export abstract class Move implements Localizable {
     applyAbAttrs("VariableMovePowerAbAttr", abAttrParams);
     const ally = source.getAlly();
     if (ally != null) {
-      applyAbAttrs("AllyMoveCategoryPowerBoostAbAttr", { ...abAttrParams, pokemon: ally });
+      applyAbAttrs("AllyMoveCategoryPowerBoostAbAttr", {
+        ...abAttrParams,
+        pokemon: ally,
+      });
     }
 
     const sourceTeraType = source.getTeraType();
@@ -1162,11 +1169,23 @@ export abstract class Move implements Localizable {
     );
     for (const aura of fieldAuras) {
       // TODO: Refactor the fieldAura attribute so that its apply method is not directly called
-      aura.apply({ pokemon: source, simulated, opponent: target, move: this, power });
+      aura.apply({
+        pokemon: source,
+        simulated,
+        opponent: target,
+        move: this,
+        power,
+      });
     }
 
     for (const p of source.getAlliesGenerator()) {
-      applyAbAttrs("UserFieldMoveTypePowerBoostAbAttr", { pokemon: p, opponent: target, move: this, simulated, power });
+      applyAbAttrs("UserFieldMoveTypePowerBoostAbAttr", {
+        pokemon: p,
+        opponent: target,
+        move: this,
+        simulated,
+        power,
+      });
     }
 
     const typeBoost = source.findTag(
@@ -1205,7 +1224,12 @@ export abstract class Move implements Localizable {
   getPriority(user: Pokemon, simulated = true): number {
     const priority = new ValueHolder(this.priority);
     applyMoveAttrs("IncrementMovePriorityAttr", user, null, this, priority);
-    applyAbAttrs("ChangeMovePriorityAbAttr", { pokemon: user, simulated, move: this, priority });
+    applyAbAttrs("ChangeMovePriorityAbAttr", {
+      pokemon: user,
+      simulated,
+      move: this,
+      priority,
+    });
 
     return priority.value;
   }
@@ -1311,8 +1335,10 @@ export abstract class Move implements Localizable {
       const multiHitAttr = this.getAttrs("MultiHitAttr")[0];
       if (multiHitAttr && !res?.maxMultiHit) {
         effectivePower =
-          multiHitAttr.calculateExpectedHitCount(this, { accMultiplier: accMult, maxMultiHit: res?.maxMultiHit?.value })
-          * this.power;
+          multiHitAttr.calculateExpectedHitCount(this, {
+            accMultiplier: accMult,
+            maxMultiHit: res?.maxMultiHit?.value,
+          }) * this.power;
       } else {
         effectivePower =
           this.power * powerMult * (this.accuracy === -1 ? 1 : Math.min(this.accuracy * accMult, 100) / 100);
@@ -1430,7 +1456,10 @@ export class AttackMove extends Move {
     const ret = super.getTargetBenefitScore(user, target, move);
     let attackScore = 0;
 
-    const effectiveness = target.getAttackTypeEffectiveness(this.type, { source: user, move: this });
+    const effectiveness = target.getAttackTypeEffectiveness(this.type, {
+      source: user,
+      move: this,
+    });
     attackScore = Math.pow(effectiveness - 1, 2) * (effectiveness < 1 ? -2 : 2);
     const [thisStat, offStat]: EffectiveStat[] =
       this.category === MoveCategory.PHYSICAL ? [Stat.ATK, Stat.SPATK] : [Stat.SPATK, Stat.ATK];
@@ -1785,7 +1814,12 @@ export class MoveEffectAttr extends MoveAttr {
     }
 
     if (!selfEffect) {
-      applyAbAttrs("IgnoreMoveEffectsAbAttr", { pokemon: target, move, simulated: !showAbility, chance: moveChance });
+      applyAbAttrs("IgnoreMoveEffectsAbAttr", {
+        pokemon: target,
+        move,
+        simulated: !showAbility,
+        chance: moveChance,
+      });
     }
     return moveChance.value;
   }
@@ -2259,9 +2293,14 @@ export class RecoilAttr extends MoveEffectAttr {
 
     const recoilDamage = toDmgValue((this.useHp ? user.getMaxHp() : user.turnData.totalDamageDealt) * this.damageRatio);
 
-    user.damageAndUpdate(recoilDamage, { result: HitResult.INDIRECT, ignoreSegments: true });
+    user.damageAndUpdate(recoilDamage, {
+      result: HitResult.INDIRECT,
+      ignoreSegments: true,
+    });
     globalScene.phaseManager.queueMessage(
-      i18next.t("moveTriggers:hitWithRecoil", { pokemonName: getPokemonNameWithAffix(user) }),
+      i18next.t("moveTriggers:hitWithRecoil", {
+        pokemonName: getPokemonNameWithAffix(user),
+      }),
     );
     user.turnData.damageTaken += recoilDamage;
 
@@ -2290,7 +2329,10 @@ export class SacrificialAttr extends MoveEffectAttr {
    * @returns true if the function succeeds
    */
   apply(user: Pokemon, _target: Pokemon, _move: Move, _args: any[]): boolean {
-    user.damageAndUpdate(user.hp, { result: HitResult.INDIRECT, ignoreSegments: true });
+    user.damageAndUpdate(user.hp, {
+      result: HitResult.INDIRECT,
+      ignoreSegments: true,
+    });
     user.turnData.damageTaken += user.hp;
 
     return true;
@@ -2328,7 +2370,10 @@ export class SacrificialAttrOnHit extends MoveEffectAttr {
       return false;
     }
 
-    user.damageAndUpdate(user.hp, { result: HitResult.INDIRECT, ignoreSegments: true });
+    user.damageAndUpdate(user.hp, {
+      result: HitResult.INDIRECT,
+      ignoreSegments: true,
+    });
     user.turnData.damageTaken += user.hp;
 
     return true;
@@ -2370,9 +2415,14 @@ export class HalfSacrificialAttr extends MoveEffectAttr {
     // Check to see if the Pokemon has an ability that blocks non-direct damage
     applyAbAttrs("BlockNonDirectDamageAbAttr", { pokemon: user, cancelled });
     if (!cancelled.value) {
-      user.damageAndUpdate(toDmgValue(user.getMaxHp() / 2), { result: HitResult.INDIRECT, ignoreSegments: true });
+      user.damageAndUpdate(toDmgValue(user.getMaxHp() / 2), {
+        result: HitResult.INDIRECT,
+        ignoreSegments: true,
+      });
       globalScene.phaseManager.queueMessage(
-        i18next.t("moveTriggers:cutHpPowerUpMove", { pokemonName: getPokemonNameWithAffix(user) }),
+        i18next.t("moveTriggers:cutHpPowerUpMove", {
+          pokemonName: getPokemonNameWithAffix(user),
+        }),
       ); // Queue recoil message
     }
     return true;
@@ -2429,7 +2479,11 @@ export class AddSubstituteAttr extends MoveEffectAttr {
     }
 
     const dmgTaken = this.getHpCost(user);
-    user.damageAndUpdate(dmgTaken, { result: HitResult.INDIRECT, ignoreSegments: true, ignoreFaintPhase: true });
+    user.damageAndUpdate(dmgTaken, {
+      result: HitResult.INDIRECT,
+      ignoreSegments: true,
+      ignoreFaintPhase: true,
+    });
     user.addTag(BattlerTagType.SUBSTITUTE, 0, move.id, user.id);
     return true;
   }
@@ -2447,7 +2501,9 @@ export class AddSubstituteAttr extends MoveEffectAttr {
 
   public override getFailedText(user: Pokemon): string | undefined {
     if (user.getTag(SubstituteTag)) {
-      return i18next.t("moveTriggers:substituteOnOverlap", { pokemonName: getPokemonNameWithAffix(user) });
+      return i18next.t("moveTriggers:substituteOnOverlap", {
+        pokemonName: getPokemonNameWithAffix(user),
+      });
     }
     if (user.hp <= this.getHpCost(user)) {
       return i18next.t("moveTriggers:substituteNotEnoughHp");
@@ -2490,7 +2546,12 @@ export class HealAttr extends MoveEffectAttr {
     }
 
     const healRatio = new ValueHolder(this.healRatio);
-    applyAbAttrs("MoveHealBoostAbAttr", { pokemon: user, opponent: target, move, healRatio });
+    applyAbAttrs("MoveHealBoostAbAttr", {
+      pokemon: user,
+      opponent: target,
+      move,
+      healRatio,
+    });
     this.addHealPhase(this.selfTarget ? user : target, healRatio.value);
     return true;
   }
@@ -2508,7 +2569,9 @@ export class HealAttr extends MoveEffectAttr {
       // (unlike most other sources of damage which round down).
       Math.round(healedPokemon.getMaxHp() * healRatio),
       {
-        message: i18next.t("moveTriggers:healHp", { pokemonName: getPokemonNameWithAffix(healedPokemon) }),
+        message: i18next.t("moveTriggers:healHp", {
+          pokemonName: getPokemonNameWithAffix(healedPokemon),
+        }),
         showFullHpMessage: true,
         skipAnim: !this.showAnim,
       },
@@ -2527,7 +2590,9 @@ export class HealAttr extends MoveEffectAttr {
   public override getFailedText(user: Pokemon, target: Pokemon): string | undefined {
     const healedPokemon = this.selfTarget ? user : target;
     if (healedPokemon.isFullHp()) {
-      return i18next.t("battle:hpIsFull", { pokemonName: getPokemonNameWithAffix(healedPokemon) });
+      return i18next.t("battle:hpIsFull", {
+        pokemonName: getPokemonNameWithAffix(healedPokemon),
+      });
     }
   }
 }
@@ -2710,7 +2775,10 @@ export class FlameBurstAttr extends MoveEffectAttr {
     const cancelled = new BooleanHolder(false);
 
     if (targetAlly != null) {
-      applyAbAttrs("BlockNonDirectDamageAbAttr", { pokemon: targetAlly, cancelled });
+      applyAbAttrs("BlockNonDirectDamageAbAttr", {
+        pokemon: targetAlly,
+        cancelled,
+      });
     }
 
     if (cancelled.value || !targetAlly || targetAlly.switchOutStatus) {
@@ -2751,7 +2819,9 @@ export class SacrificialFullRestoreAttr extends SacrificialAttr {
       sourceId: user.id,
       moveId: move.id,
       restorePP: this.restorePP,
-      healMessage: i18next.t(this.moveMessage, { pokemonName: getPokemonNameWithAffix(user) }),
+      healMessage: i18next.t(this.moveMessage, {
+        pokemonName: getPokemonNameWithAffix(user),
+      }),
     });
 
     return true;
@@ -2838,9 +2908,13 @@ export class HitHealAttr extends MoveEffectAttr {
     const healAmount = this.getHealAmount(user, target);
     let message: string;
     if (this.healStat === null) {
-      message = i18next.t("battle:regainHealth", { pokemonName: getPokemonNameWithAffix(user) });
+      message = i18next.t("battle:regainHealth", {
+        pokemonName: getPokemonNameWithAffix(user),
+      });
     } else {
-      message = i18next.t("battle:drainMessage", { pokemonName: getPokemonNameWithAffix(target) });
+      message = i18next.t("battle:drainMessage", {
+        pokemonName: getPokemonNameWithAffix(target),
+      });
     }
 
     globalScene.phaseManager.unshiftNew(
@@ -3017,7 +3091,12 @@ export class MultiHitAttr extends MoveAttr {
       maxMultiHit = false,
       partySize = 1,
       accMultiplier = 1,
-    }: { ignoreAcc?: boolean; maxMultiHit?: boolean | undefined; partySize?: number; accMultiplier?: number } = {},
+    }: {
+      ignoreAcc?: boolean;
+      maxMultiHit?: boolean | undefined;
+      partySize?: number;
+      accMultiplier?: number;
+    } = {},
   ): number {
     let expectedHits: number;
     switch (this.multiHitType) {
@@ -4020,7 +4099,9 @@ export class PartingShotAttr extends StatStageChangeAttr {
   private readonly switchAttr: ForceSwitchOutAttr;
 
   constructor() {
-    super([Stat.ATK, Stat.SPATK], -1, false, { trigger: MoveEffectTrigger.PRE_APPLY });
+    super([Stat.ATK, Stat.SPATK], -1, false, {
+      trigger: MoveEffectTrigger.PRE_APPLY,
+    });
     this.switchAttr = new ForceSwitchOutAttr(true);
   }
 
@@ -4322,7 +4403,9 @@ export class CutHpStatStageBoostAttr extends StatStageChangeAttr {
   }
 
   override apply(user: Pokemon, target: Pokemon, move: Move, args: any[]): boolean {
-    user.damageAndUpdate(toDmgValue(user.getMaxHp() / this.cutRatio), { result: HitResult.INDIRECT });
+    user.damageAndUpdate(toDmgValue(user.getMaxHp() / this.cutRatio), {
+      result: HitResult.INDIRECT,
+    });
     user.updateInfo();
     return super.apply(user, target, move, args);
   }
@@ -4413,7 +4496,9 @@ export class InvertStatsAttr extends MoveEffectAttr {
     user.updateInfo();
 
     globalScene.phaseManager.queueMessage(
-      i18next.t("moveTriggers:invertStats", { pokemonName: getPokemonNameWithAffix(target) }),
+      i18next.t("moveTriggers:invertStats", {
+        pokemonName: getPokemonNameWithAffix(target),
+      }),
     );
 
     return true;
@@ -4439,7 +4524,9 @@ export class ResetStatsAttr extends MoveEffectAttr {
       // Affects only the single target when Clear Smog is used
       this.resetStats(target);
       globalScene.phaseManager.queueMessage(
-        i18next.t("moveTriggers:resetStats", { pokemonName: getPokemonNameWithAffix(target) }),
+        i18next.t("moveTriggers:resetStats", {
+          pokemonName: getPokemonNameWithAffix(target),
+        }),
       );
     }
     return true;
@@ -4489,7 +4576,9 @@ export class SwapStatStagesAttr extends MoveEffectAttr {
 
       if (this.stats.length === 7) {
         globalScene.phaseManager.queueMessage(
-          i18next.t("moveTriggers:switchedStatChanges", { pokemonName: getPokemonNameWithAffix(user) }),
+          i18next.t("moveTriggers:switchedStatChanges", {
+            pokemonName: getPokemonNameWithAffix(user),
+          }),
         );
       } else if (this.stats.length === 2) {
         globalScene.phaseManager.queueMessage(
@@ -4655,7 +4744,9 @@ function doublePowerChanceMessageFunc(chance: number) {
       () => {
         const rand = randSeedInt(100);
         if (rand < chance) {
-          message = i18next.t("moveTriggers:goingAllOutForAttack", { pokemonName: getPokemonNameWithAffix(user) });
+          message = i18next.t("moveTriggers:goingAllOutForAttack", {
+            pokemonName: getPokemonNameWithAffix(user),
+          });
         }
       },
       globalScene.currentBattle.turn << 6,
@@ -4936,7 +5027,9 @@ const magnitudeMessageFunc = (): string => {
         }
       }
 
-      message = i18next.t("moveTriggers:magnitudeMessage", { magnitude: m + 4 });
+      message = i18next.t("moveTriggers:magnitudeMessage", {
+        magnitude: m + 4,
+      });
     },
     globalScene.currentBattle.turn << 6,
     globalScene.waveSeed,
@@ -5130,7 +5223,11 @@ export class PresentPowerAttr extends VariablePowerAttr {
         "PokemonHealPhase",
         target.getBattlerIndex(),
         toDmgValue(target.getMaxHp() / 4),
-        { message: i18next.t("moveTriggers:regainedHealth", { pokemonName: getPokemonNameWithAffix(target) }) },
+        {
+          message: i18next.t("moveTriggers:regainedHealth", {
+            pokemonName: getPokemonNameWithAffix(target),
+          }),
+        },
       );
     }
 
@@ -5417,14 +5514,18 @@ export class VariableAtkAttr extends MoveAttr {
 
 export class TargetAtkUserAtkAttr extends VariableAtkAttr {
   apply(_user: Pokemon, target: Pokemon, _move: Move, args: any[]): boolean {
-    (args[0] as NumberHolder).value = target.getEffectiveStat(Stat.ATK, { opponent: target });
+    (args[0] as NumberHolder).value = target.getEffectiveStat(Stat.ATK, {
+      opponent: target,
+    });
     return true;
   }
 }
 
 export class DefAtkAttr extends VariableAtkAttr {
   apply(user: Pokemon, target: Pokemon, _move: Move, args: any[]): boolean {
-    (args[0] as NumberHolder).value = user.getEffectiveStat(Stat.DEF, { opponent: target });
+    (args[0] as NumberHolder).value = user.getEffectiveStat(Stat.DEF, {
+      opponent: target,
+    });
     return true;
   }
 }
@@ -5438,7 +5539,9 @@ export class VariableDefAttr extends MoveAttr {
 
 export class DefDefAttr extends VariableDefAttr {
   apply(user: Pokemon, target: Pokemon, _move: Move, args: any[]): boolean {
-    (args[0] as NumberHolder).value = target.getEffectiveStat(Stat.DEF, { opponent: user });
+    (args[0] as NumberHolder).value = target.getEffectiveStat(Stat.DEF, {
+      opponent: user,
+    });
     return true;
   }
 }
@@ -6137,12 +6240,22 @@ export class MatchUserTypeAttr extends VariableMoveTypeAttr {
     // Instead of calling apply, just return the user's primary type
     // this avoids inconsistencies when the user's type is temporarily changed
     // from tera
-    return [user.getTypes({ includeTeraType: false, bypassSummonData: true, ignoreThirdType: true })[0] ?? move.type];
+    return [
+      user.getTypes({
+        includeTeraType: false,
+        bypassSummonData: true,
+        ignoreThirdType: true,
+      })[0] ?? move.type,
+    ];
   }
 
   override getTypeForMovegen(user: Pokemon, move: Move, willTera: boolean): PokemonType {
     const defaultType =
-      user.getTypes({ includeTeraType: false, bypassSummonData: true, ignoreThirdType: true })[0] ?? move.type;
+      user.getTypes({
+        includeTeraType: false,
+        bypassSummonData: true,
+        ignoreThirdType: true,
+      })[0] ?? move.type;
     if (willTera) {
       const type = user.getTeraType();
       if (type !== PokemonType.STELLAR) {
@@ -6338,7 +6451,9 @@ export class FlyingTypeMultiplierAttr extends MoveTypeChartOverrideAttr {
     // Intentionally exclude `move` to not re-trigger the effects of this attribute again
     // (thus leading to an infinite loop)
     // TODO: We may need to propagate `useIllusion` here for correct AI interactions
-    multiplier.value *= target.getAttackTypeEffectiveness(PokemonType.FLYING, { source: user });
+    multiplier.value *= target.getAttackTypeEffectiveness(PokemonType.FLYING, {
+      source: user,
+    });
     return true;
   }
 }
@@ -6438,9 +6553,13 @@ const crashDamageFunc: UserMoveConditionFunc = (user: Pokemon, _move: Move) => {
     return false;
   }
 
-  user.damageAndUpdate(toDmgValue(user.getMaxHp() / 2), { result: HitResult.INDIRECT });
+  user.damageAndUpdate(toDmgValue(user.getMaxHp() / 2), {
+    result: HitResult.INDIRECT,
+  });
   globalScene.phaseManager.queueMessage(
-    i18next.t("moveTriggers:keptGoingAndCrashed", { pokemonName: getPokemonNameWithAffix(user) }),
+    i18next.t("moveTriggers:keptGoingAndCrashed", {
+      pokemonName: getPokemonNameWithAffix(user),
+    }),
   );
   user.turnData.damageTaken += toDmgValue(user.getMaxHp() / 2);
 
@@ -6639,7 +6758,9 @@ export class FallDownAttr extends AddBattlerTagAttr {
     }
 
     globalScene.phaseManager.queueMessage(
-      i18next.t("moveTriggers:fallDown", { targetPokemonName: getPokemonNameWithAffix(target) }),
+      i18next.t("moveTriggers:fallDown", {
+        targetPokemonName: getPokemonNameWithAffix(target),
+      }),
     );
     return true;
   }
@@ -6727,7 +6848,10 @@ export class CurseAttr extends MoveEffectAttr {
         return false;
       }
       const curseRecoilDamage = toDmgValue(user.getMaxHp() / 2);
-      user.damageAndUpdate(curseRecoilDamage, { result: HitResult.INDIRECT, ignoreSegments: true });
+      user.damageAndUpdate(curseRecoilDamage, {
+        result: HitResult.INDIRECT,
+        ignoreSegments: true,
+      });
 
       globalScene.phaseManager.queueMessage(
         i18next.t("battlerTags:cursedOnAdd", {
@@ -6792,7 +6916,9 @@ export class ConfuseAttr extends AddBattlerTagAttr {
     if (!this.selfTarget && target.isSafeguarded(user)) {
       if (move.category === MoveCategory.STATUS) {
         globalScene.phaseManager.queueMessage(
-          i18next.t("moveTriggers:safeguard", { targetName: getPokemonNameWithAffix(target) }),
+          i18next.t("moveTriggers:safeguard", {
+            targetName: getPokemonNameWithAffix(target),
+          }),
         );
       }
       return false;
@@ -7036,7 +7162,9 @@ const arenaTrapTags = [
 export class RemoveArenaTrapAttr extends RemoveArenaTagsAttr {
   constructor(getTagSideFunc: GetRemoveArenaTagSideFunc) {
     // TODO: This triggers at a different time than `RemoveArenaTagsAbAttr`...
-    super(arenaTrapTags, getTagSideFunc, { trigger: MoveEffectTrigger.PRE_APPLY });
+    super(arenaTrapTags, getTagSideFunc, {
+      trigger: MoveEffectTrigger.PRE_APPLY,
+    });
   }
 }
 
@@ -7106,7 +7234,9 @@ export class SwapArenaTagsAttr extends MoveEffectAttr {
     }
 
     globalScene.phaseManager.queueMessage(
-      i18next.t("moveTriggers:swapArenaTags", { pokemonName: getPokemonNameWithAffix(user) }),
+      i18next.t("moveTriggers:swapArenaTags", {
+        pokemonName: getPokemonNameWithAffix(user),
+      }),
     );
     return true;
   }
@@ -7180,7 +7310,9 @@ export class RevivalBlessingAttr extends MoveEffectAttr {
         }
       }
       globalScene.phaseManager.queueMessage(
-        i18next.t("moveTriggers:revivalBlessing", { pokemonName: getPokemonNameWithAffix(pokemon) }),
+        i18next.t("moveTriggers:revivalBlessing", {
+          pokemonName: getPokemonNameWithAffix(pokemon),
+        }),
         0,
         true,
       );
@@ -7328,7 +7460,9 @@ export class ForceSwitchOutAttr extends MoveEffectAttr {
       if (switchOutTarget.hp > 0) {
         switchOutTarget.leaveField(false);
         globalScene.phaseManager.queueMessage(
-          i18next.t("moveTriggers:fled", { pokemonName: getPokemonNameWithAffix(switchOutTarget) }),
+          i18next.t("moveTriggers:fled", {
+            pokemonName: getPokemonNameWithAffix(switchOutTarget),
+          }),
           null,
           true,
           500,
@@ -7407,9 +7541,14 @@ export class ForceSwitchOutAttr extends MoveEffectAttr {
 
   getFailedText(_user: Pokemon, target: Pokemon, _move: Move): string | undefined {
     const cancelled = new BooleanHolder(false);
-    applyAbAttrs("ForceSwitchOutImmunityAbAttr", { pokemon: target, cancelled });
+    applyAbAttrs("ForceSwitchOutImmunityAbAttr", {
+      pokemon: target,
+      cancelled,
+    });
     if (cancelled.value) {
-      return i18next.t("moveTriggers:cannotBeSwitchedOut", { pokemonName: getPokemonNameWithAffix(target) });
+      return i18next.t("moveTriggers:cannotBeSwitchedOut", {
+        pokemonName: getPokemonNameWithAffix(target),
+      });
     }
   }
 
@@ -7452,7 +7591,10 @@ export class ForceSwitchOutAttr extends MoveEffectAttr {
         }
 
         const blockedByAbility = new BooleanHolder(false);
-        applyAbAttrs("ForceSwitchOutImmunityAbAttr", { pokemon: target, cancelled: blockedByAbility });
+        applyAbAttrs("ForceSwitchOutImmunityAbAttr", {
+          pokemon: target,
+          cancelled: blockedByAbility,
+        });
         if (blockedByAbility.value) {
           return false;
         }
@@ -7597,7 +7739,9 @@ export class CopyTypeAttr extends MoveEffectAttr {
   getCondition(): MoveConditionFunc {
     return (user, target) =>
       !user.isTerastallized
-      && (!target.isOfType(PokemonType.UNKNOWN, { returnOriginalTypesIfStellar: true })
+      && (!target.isOfType(PokemonType.UNKNOWN, {
+        returnOriginalTypesIfStellar: true,
+      })
         || target.summonData.addedType !== null);
   }
 }
@@ -8389,7 +8533,10 @@ export class MovesetCopyMoveAttr extends OverrideMoveEffectAttr {
     user.summonData.moveset[thisMoveIndex] = new PokemonMove(copiedMove.id);
 
     globalScene.phaseManager.queueMessage(
-      i18next.t("moveTriggers:copiedMove", { pokemonName: getPokemonNameWithAffix(user), moveName: copiedMove.name }),
+      i18next.t("moveTriggers:copiedMove", {
+        pokemonName: getPokemonNameWithAffix(user),
+        moveName: copiedMove.name,
+      }),
     );
 
     return true;
@@ -8489,7 +8636,10 @@ export class AbilityChangeAttr extends MoveEffectAttr {
       globalScene.phaseManager.queueMessage(i18next.t("abilityTriggers:illusionBreak", { pokemonName }));
     }
     globalScene.phaseManager.queueMessage(
-      i18next.t("moveTriggers:acquiredAbility", { pokemonName, abilityName: allAbilities[this.abilityId].name }),
+      i18next.t("moveTriggers:acquiredAbility", {
+        pokemonName,
+        abilityName: allAbilities[this.abilityId].name,
+      }),
     );
     moveTarget.setTempAbility(this.abilityId);
     globalScene.triggerPokemonFormChange(moveTarget, SpeciesFormChangeRevertWeatherFormTrigger);
@@ -8599,7 +8749,9 @@ export class SwitchAbilitiesAttr extends MoveEffectAttr {
     }
 
     globalScene.phaseManager.queueMessage(
-      i18next.t("moveTriggers:swappedAbilitiesWithTarget", { pokemonName: getPokemonNameWithAffix(user) }),
+      i18next.t("moveTriggers:swappedAbilitiesWithTarget", {
+        pokemonName: getPokemonNameWithAffix(user),
+      }),
     );
 
     // abilities intentionally buffered before swapping
@@ -8631,7 +8783,9 @@ export class SuppressAbilitiesAttr extends MoveEffectAttr {
     }
 
     globalScene.phaseManager.queueMessage(
-      i18next.t("moveTriggers:suppressAbilities", { pokemonName: getPokemonNameWithAffix(target) }),
+      i18next.t("moveTriggers:suppressAbilities", {
+        pokemonName: getPokemonNameWithAffix(target),
+      }),
     );
 
     target.suppressAbility();
@@ -8954,7 +9108,9 @@ export class AfterYouAttr extends MoveEffectAttr {
    */
   override apply(_user: Pokemon, target: Pokemon, _move: Move, _args: any[]): boolean {
     globalScene.phaseManager.queueMessage(
-      i18next.t("moveTriggers:afterYou", { targetName: getPokemonNameWithAffix(target) }),
+      i18next.t("moveTriggers:afterYou", {
+        targetName: getPokemonNameWithAffix(target),
+      }),
     );
     globalScene.phaseManager.forceMoveNext((phase: MovePhase) => phase.pokemon === target);
 
@@ -8978,7 +9134,9 @@ export class ForceLastAttr extends MoveEffectAttr {
    */
   override apply(_user: Pokemon, target: Pokemon, _move: Move, _args: any[]): boolean {
     globalScene.phaseManager.queueMessage(
-      i18next.t("moveTriggers:forceLast", { targetPokemonName: getPokemonNameWithAffix(target) }),
+      i18next.t("moveTriggers:forceLast", {
+        targetPokemonName: getPokemonNameWithAffix(target),
+      }),
     );
 
     globalScene.phaseManager.forceMoveLast((phase: MovePhase) => phase.pokemon === target);
@@ -9193,7 +9351,9 @@ export class RageAttr extends MoveEffectAttr {
 
   public override apply(user: Pokemon, _target: Pokemon, move: Move): boolean {
     globalScene.phaseManager.queueMessage(
-      i18next.t("moveTriggers:rageIsBuilding", { pokemonName: getPokemonNameWithAffix(user) }),
+      i18next.t("moveTriggers:rageIsBuilding", {
+        pokemonName: getPokemonNameWithAffix(user),
+      }),
     );
     user.addTag(BattlerTagType.RAGE, undefined, move.id, user.id);
     return true;
@@ -9444,11 +9604,15 @@ export function initMoves() {
       .punchingMove(),
     new AttackMove(MoveId.SCRATCH, PokemonType.NORMAL, MoveCategory.PHYSICAL, 40, 100, 35, -1, 0, 1),
     new AttackMove(MoveId.VISE_GRIP, PokemonType.NORMAL, MoveCategory.PHYSICAL, 55, 100, 30, -1, 0, 1),
-    new AttackMove(MoveId.GUILLOTINE, PokemonType.NORMAL, MoveCategory.PHYSICAL, 250, 30, 10, -1, 0, 1),
+    new AttackMove(MoveId.GUILLOTINE, PokemonType.NORMAL, MoveCategory.PHYSICAL, 200, 30, 10, -1, 0, 1),
     //.attr(OneHitKOAttr)
     //.attr(OneHitKOAccuracyAttr)
     new ChargingAttackMove(MoveId.RAZOR_WIND, PokemonType.NORMAL, MoveCategory.SPECIAL, 80, 100, 10, -1, 0, 1)
-      .chargeText(i18next.t("moveTriggers:whippedUpAWhirlwind", { pokemonName: "{USER}" }))
+      .chargeText(
+        i18next.t("moveTriggers:whippedUpAWhirlwind", {
+          pokemonName: "{USER}",
+        }),
+      )
       .attr(HighCritAttr)
       .windMove()
       .target(MoveTarget.ALL_NEAR_ENEMIES),
@@ -9497,7 +9661,7 @@ export function initMoves() {
     new AttackMove(MoveId.HORN_ATTACK, PokemonType.NORMAL, MoveCategory.PHYSICAL, 65, 100, 25, -1, 0, 1),
     new AttackMove(MoveId.FURY_ATTACK, PokemonType.NORMAL, MoveCategory.PHYSICAL, 15, 85, 20, -1, 0, 1) //
       .attr(MultiHitAttr),
-    new AttackMove(MoveId.HORN_DRILL, PokemonType.NORMAL, MoveCategory.PHYSICAL, 250, 30, 10, -1, 0, 1),
+    new AttackMove(MoveId.HORN_DRILL, PokemonType.NORMAL, MoveCategory.PHYSICAL, 200, 30, 10, -1, 0, 1),
     //.attr(OneHitKOAttr)
     //.attr(OneHitKOAccuracyAttr)
     new AttackMove(MoveId.TACKLE, PokemonType.NORMAL, MoveCategory.PHYSICAL, 40, 100, 35, -1, 0, 1),
@@ -9678,7 +9842,7 @@ export function initMoves() {
       )
       .makesContact(false)
       .target(MoveTarget.ALL_NEAR_OTHERS),
-    new AttackMove(MoveId.FISSURE, PokemonType.GROUND, MoveCategory.PHYSICAL, 250, 30, 10, -1, 0, 1)
+    new AttackMove(MoveId.FISSURE, PokemonType.GROUND, MoveCategory.PHYSICAL, 200, 30, 10, -1, 0, 1)
       //.attr(OneHitKOAttr)
       //.attr(OneHitKOAccuracyAttr)
       .attr(HitsTagAttr, BattlerTagType.UNDERGROUND)
@@ -9899,7 +10063,9 @@ export function initMoves() {
       .attr(RecoilAttr, true, 0.25, true)
       .attr(TypelessAttr)
       .attr(PreMoveMessageAttr, (user: Pokemon) =>
-        i18next.t("moveTriggers:struggle", { pokemonName: getPokemonNameWithAffix(user) }),
+        i18next.t("moveTriggers:struggle", {
+          pokemonName: getPokemonNameWithAffix(user),
+        }),
       )
       .target(MoveTarget.RANDOM_NEAR_ENEMY),
     new StatusMove(MoveId.SKETCH, PokemonType.NORMAL, -1, 1, -1, 0, 2) //
@@ -10016,7 +10182,10 @@ export function initMoves() {
     new StatusMove(MoveId.PERISH_SONG, PokemonType.NORMAL, -1, 5, -1, 0, 2)
       //.attr(AddBattlerTagAttr, BattlerTagType.PERISH_SONG, false, true, 4)  Removed Perish Song
       .attr(MessageAttr, (_user, target) =>
-        i18next.t("moveTriggers:faintCountdown", { pokemonName: getPokemonNameWithAffix(target), turnCount: 3 }),
+        i18next.t("moveTriggers:faintCountdown", {
+          pokemonName: getPokemonNameWithAffix(target),
+          turnCount: 3,
+        }),
       )
       .ignoresProtect()
       .soundBased()
@@ -10282,11 +10451,16 @@ export function initMoves() {
       .attr(BypassBurnDamageReductionAttr),
     new AttackMove(MoveId.FOCUS_PUNCH, PokemonType.FIGHTING, MoveCategory.PHYSICAL, 150, 100, 20, -1, -3, 3)
       .attr(MessageHeaderAttr, user =>
-        i18next.t("moveTriggers:isTighteningFocus", { pokemonName: getPokemonNameWithAffix(user) }),
+        i18next.t("moveTriggers:isTighteningFocus", {
+          pokemonName: getPokemonNameWithAffix(user),
+        }),
       )
       .attr(
         PreUseInterruptAttr,
-        user => i18next.t("moveTriggers:lostFocus", { pokemonName: getPokemonNameWithAffix(user) }),
+        user =>
+          i18next.t("moveTriggers:lostFocus", {
+            pokemonName: getPokemonNameWithAffix(user),
+          }),
         user => user.turnData.attacksReceived.some(r => r.damage > 0),
       )
       .punchingMove(),
@@ -10512,7 +10686,7 @@ export function initMoves() {
     new AttackMove(MoveId.SAND_TOMB, PokemonType.GROUND, MoveCategory.PHYSICAL, 35, 85, 15, -1, 0, 3)
       .attr(TrapAttr, BattlerTagType.SAND_TOMB)
       .makesContact(false),
-    new AttackMove(MoveId.SHEER_COLD, PokemonType.ICE, MoveCategory.SPECIAL, 250, 30, 10, -1, 0, 3), //.attr(IceNoEffectTypeAttr),
+    new AttackMove(MoveId.SHEER_COLD, PokemonType.ICE, MoveCategory.SPECIAL, 200, 30, 10, -1, 0, 3), //.attr(IceNoEffectTypeAttr),
     //.attr(OneHitKOAttr)
     //.attr(SheerColdAccuracyAttr)
     new AttackMove(MoveId.MUDDY_WATER, PokemonType.WATER, MoveCategory.SPECIAL, 90, 85, 10, 30, 0, 3)
@@ -11084,7 +11258,12 @@ export function initMoves() {
         target.status || target.hasAbility(AbilityId.COMATOSE) ? 2 : 1,
       ),
     new ChargingAttackMove(MoveId.SKY_DROP, PokemonType.FLYING, MoveCategory.PHYSICAL, 60, 100, 10, -1, 0, 5)
-      .chargeText(i18next.t("moveTriggers:tookTargetIntoSky", { pokemonName: "{USER}", targetName: "{TARGET}" }))
+      .chargeText(
+        i18next.t("moveTriggers:tookTargetIntoSky", {
+          pokemonName: "{USER}",
+          targetName: "{TARGET}",
+        }),
+      )
       .chargeAttr(SemiInvulnerableAttr, BattlerTagType.FLYING)
       .affectedByGravity()
       .condition((_user, target, _move) => !target.getTag(BattlerTagType.SUBSTITUTE))
@@ -11258,11 +11437,19 @@ export function initMoves() {
       .attr(StatStageChangeAttr, [Stat.SPATK], 1, true)
       .danceMove(),
     new ChargingAttackMove(MoveId.FREEZE_SHOCK, PokemonType.ICE, MoveCategory.PHYSICAL, 140, 90, 10, 30, 0, 5)
-      .chargeText(i18next.t("moveTriggers:becameCloakedInFreezingLight", { pokemonName: "{USER}" }))
+      .chargeText(
+        i18next.t("moveTriggers:becameCloakedInFreezingLight", {
+          pokemonName: "{USER}",
+        }),
+      )
       .attr(StatusEffectAttr, StatusEffect.PARALYSIS)
       .makesContact(false),
     new ChargingAttackMove(MoveId.ICE_BURN, PokemonType.ICE, MoveCategory.SPECIAL, 140, 90, 10, 30, 0, 5)
-      .chargeText(i18next.t("moveTriggers:becameCloakedInFreezingAir", { pokemonName: "{USER}" }))
+      .chargeText(
+        i18next.t("moveTriggers:becameCloakedInFreezingAir", {
+          pokemonName: "{USER}",
+        }),
+      )
       .attr(StatusEffectAttr, StatusEffect.BURN),
     new AttackMove(MoveId.SNARL, PokemonType.DARK, MoveCategory.SPECIAL, 55, 95, 15, 100, 0, 5)
       .attr(StatStageChangeAttr, [Stat.SPATK], -1)
@@ -11356,18 +11543,19 @@ export function initMoves() {
     new StatusMove(MoveId.FLOWER_SHIELD, PokemonType.FAIRY, -1, 10, -1, 0, 6)
       .attr(StatStageChangeAttr, [Stat.DEF], 1, false, {
         condition: (_user, target) =>
-          target.isOfType(PokemonType.GRASS, { returnOriginalTypesIfStellar: true })
-          && !target.getTag(SemiInvulnerableTag),
+          target.isOfType(PokemonType.GRASS, {
+            returnOriginalTypesIfStellar: true,
+          }) && !target.getTag(SemiInvulnerableTag),
       })
       .target(MoveTarget.ALL)
       // fails if no non-invulnerable pokemon on field are grass-type
       .condition(() =>
-        globalScene
-          .getField(true)
-          .some(
-            p =>
-              p.isOfType(PokemonType.GRASS, { returnOriginalTypesIfStellar: true }) && !p.getTag(SemiInvulnerableTag),
-          ),
+        globalScene.getField(true).some(
+          p =>
+            p.isOfType(PokemonType.GRASS, {
+              returnOriginalTypesIfStellar: true,
+            }) && !p.getTag(SemiInvulnerableTag),
+        ),
       ),
     new StatusMove(MoveId.GRASSY_TERRAIN, PokemonType.GRASS, -1, 10, -1, 0, 6)
       .attr(TerrainChangeAttr, TerrainType.GRASSY)
@@ -11470,7 +11658,11 @@ export function initMoves() {
       .target(MoveTarget.ALL_NEAR_ENEMIES),
     new SelfStatusMove(MoveId.CELEBRATE, PokemonType.NORMAL, -1, 40, -1, 0, 6)
       // NB: This needs a lambda function as the user will not be logged in by the time the moves are initialized
-      .attr(MessageAttr, () => i18next.t("moveTriggers:celebrate", { playerName: loggedInUser?.username }))
+      .attr(MessageAttr, () =>
+        i18next.t("moveTriggers:celebrate", {
+          playerName: loggedInUser?.username,
+        }),
+      )
       .attr(MoneyAttr),
     new StatusMove(MoveId.HOLD_HANDS, PokemonType.NORMAL, -1, 40, -1, 0, 6)
       .ignoresSubstitute()
@@ -11530,8 +11722,17 @@ export function initMoves() {
     new AttackMove(MoveId.ALL_OUT_PUMMELING__SPECIAL, PokemonType.FIGHTING, MoveCategory.SPECIAL, -1, -1, 1, -1, 0, 7) //
       .unimplemented(),
     // biome-ignore format: slightly too long
-    new AttackMove(MoveId.SUPERSONIC_SKYSTRIKE__PHYSICAL, PokemonType.FLYING, MoveCategory.PHYSICAL, -1, -1, 1, -1, 0, 7)
-      .unimplemented(),
+    new AttackMove(
+      MoveId.SUPERSONIC_SKYSTRIKE__PHYSICAL,
+      PokemonType.FLYING,
+      MoveCategory.PHYSICAL,
+      -1,
+      -1,
+      1,
+      -1,
+      0,
+      7,
+    ).unimplemented(),
     new AttackMove(MoveId.SUPERSONIC_SKYSTRIKE__SPECIAL, PokemonType.FLYING, MoveCategory.SPECIAL, -1, -1, 1, -1, 0, 7) //
       .unimplemented(),
     new AttackMove(MoveId.ACID_DOWNPOUR__PHYSICAL, PokemonType.POISON, MoveCategory.PHYSICAL, -1, -1, 1, -1, 0, 7) //
@@ -11551,8 +11752,17 @@ export function initMoves() {
     new AttackMove(MoveId.SAVAGE_SPIN_OUT__SPECIAL, PokemonType.BUG, MoveCategory.SPECIAL, -1, -1, 1, -1, 0, 7) //
       .unimplemented(),
     // biome-ignore format: slightly too long
-    new AttackMove(MoveId.NEVER_ENDING_NIGHTMARE__PHYSICAL, PokemonType.GHOST, MoveCategory.PHYSICAL, -1, -1, 1, -1, 0, 7)
-      .unimplemented(),
+    new AttackMove(
+      MoveId.NEVER_ENDING_NIGHTMARE__PHYSICAL,
+      PokemonType.GHOST,
+      MoveCategory.PHYSICAL,
+      -1,
+      -1,
+      1,
+      -1,
+      0,
+      7,
+    ).unimplemented(),
     new AttackMove(MoveId.NEVER_ENDING_NIGHTMARE__SPECIAL, PokemonType.GHOST, MoveCategory.SPECIAL, -1, -1, 1, -1, 0, 7) //
       .unimplemented(),
     new AttackMove(MoveId.CORKSCREW_CRASH__PHYSICAL, PokemonType.STEEL, MoveCategory.PHYSICAL, -1, -1, 1, -1, 0, 7) //
@@ -11693,7 +11903,9 @@ export function initMoves() {
       .attr(AddBattlerTagAttr, BattlerTagType.BURNED_UP, true, false)
       .attr(RemoveTypeAttr, PokemonType.FIRE, user => {
         globalScene.phaseManager.queueMessage(
-          i18next.t("moveTriggers:burnedItselfOut", { pokemonName: getPokemonNameWithAffix(user) }),
+          i18next.t("moveTriggers:burnedItselfOut", {
+            pokemonName: getPokemonNameWithAffix(user),
+          }),
         );
       }),
     new StatusMove(MoveId.SPEED_SWAP, PokemonType.PSYCHIC, -1, 10, -1, 0, 7)
@@ -11739,7 +11951,9 @@ export function initMoves() {
       .ballBombMove()
       .makesContact(false),
     new AttackMove(MoveId.CLANGING_SCALES, PokemonType.DRAGON, MoveCategory.SPECIAL, 110, 100, 10, -1, 0, 7)
-      .attr(StatStageChangeAttr, [Stat.DEF], -1, true, { firstTargetOnly: true })
+      .attr(StatStageChangeAttr, [Stat.DEF], -1, true, {
+        firstTargetOnly: true,
+      })
       .soundBased()
       .target(MoveTarget.ALL_NEAR_ENEMIES),
     new AttackMove(MoveId.DRAGON_HAMMER, PokemonType.DRAGON, MoveCategory.PHYSICAL, 100, 100, 15, -1, 0, 7),
@@ -11829,7 +12043,17 @@ export function initMoves() {
       .attr(FormChangeItemTypeAttr),
     /* Unused */
     // biome-ignore format: slightly too long
-    new AttackMove(MoveId.TEN_MILLION_VOLT_THUNDERBOLT, PokemonType.ELECTRIC, MoveCategory.SPECIAL, 195, -1, 1, -1, 0, 7)
+    new AttackMove(
+      MoveId.TEN_MILLION_VOLT_THUNDERBOLT,
+      PokemonType.ELECTRIC,
+      MoveCategory.SPECIAL,
+      195,
+      -1,
+      1,
+      -1,
+      0,
+      7,
+    )
       .unimplemented()
       .edgeCase(), // I assume it's because it needs thunderbolt and pikachu in a cap
     /* End Unused */
@@ -12124,7 +12348,11 @@ export function initMoves() {
       .attr(MultiHitAttr)
       .makesContact(false),
     new ChargingAttackMove(MoveId.METEOR_BEAM, PokemonType.ROCK, MoveCategory.SPECIAL, 120, 90, 10, -1, 0, 8)
-      .chargeText(i18next.t("moveTriggers:isOverflowingWithSpacePower", { pokemonName: "{USER}" }))
+      .chargeText(
+        i18next.t("moveTriggers:isOverflowingWithSpacePower", {
+          pokemonName: "{USER}",
+        }),
+      )
       .chargeAttr(StatStageChangeAttr, [Stat.SPATK], 1, true),
     new AttackMove(MoveId.SHELL_SIDE_ARM, PokemonType.POISON, MoveCategory.SPECIAL, 90, 100, 10, 20, 0, 8)
       .attr(ShellSideArmCategoryAttr)
@@ -12270,7 +12498,9 @@ export function initMoves() {
     new AttackMove(MoveId.TRIPLE_ARROWS, PokemonType.FIGHTING, MoveCategory.PHYSICAL, 90, 100, 10, 30, 0, 8)
       .makesContact(false)
       .attr(HighCritAttr)
-      .attr(StatStageChangeAttr, [Stat.DEF], -1, false, { effectChanceOverride: 50 })
+      .attr(StatStageChangeAttr, [Stat.DEF], -1, false, {
+        effectChanceOverride: 50,
+      })
       .attr(FlinchAttr),
     new AttackMove(MoveId.INFERNAL_PARADE, PokemonType.GHOST, MoveCategory.SPECIAL, 65, 100, 15, 30, 0, 8)
       .attr(StatusEffectAttr, StatusEffect.BURN)
@@ -12503,7 +12733,9 @@ export function initMoves() {
       .attr(RemoveScreensAttr, (_user, target) => (target.isPlayer() ? ArenaTagSide.PLAYER : ArenaTagSide.ENEMY)),
     new AttackMove(MoveId.MAKE_IT_RAIN, PokemonType.STEEL, MoveCategory.SPECIAL, 120, 95, 10, -1, 0, 9)
       .attr(MoneyAttr)
-      .attr(StatStageChangeAttr, [Stat.SPATK], -2, true, { firstTargetOnly: true })
+      .attr(StatStageChangeAttr, [Stat.SPATK], -2, true, {
+        firstTargetOnly: true,
+      })
       .target(MoveTarget.ALL_NEAR_ENEMIES),
     new AttackMove(MoveId.PSYBLADE, PokemonType.PSYCHIC, MoveCategory.PHYSICAL, 80, 100, 15, -1, 0, 9)
       .attr(MovePowerMultiplierAttr, (user, _target, _move) =>
@@ -12532,7 +12764,9 @@ export function initMoves() {
         // Don't display text if current move phase is follow up (ie move called indirectly)
         isVirtual((globalScene.phaseManager.getCurrentPhase() as MovePhase).useMode)
           ? ""
-          : i18next.t("moveTriggers:chillyReception", { pokemonName: getPokemonNameWithAffix(user) }),
+          : i18next.t("moveTriggers:chillyReception", {
+              pokemonName: getPokemonNameWithAffix(user),
+            }),
       )
       .attr(ChillyReceptionAttr, true),
     new SelfStatusMove(MoveId.TIDY_UP, PokemonType.NORMAL, -1, 10, -1, 0, 9)
@@ -12567,7 +12801,9 @@ export function initMoves() {
       .attr(AddBattlerTagAttr, BattlerTagType.DOUBLE_SHOCKED, true, false)
       .attr(RemoveTypeAttr, PokemonType.ELECTRIC, user => {
         globalScene.phaseManager.queueMessage(
-          i18next.t("moveTriggers:usedUpAllElectricity", { pokemonName: getPokemonNameWithAffix(user) }),
+          i18next.t("moveTriggers:usedUpAllElectricity", {
+            pokemonName: getPokemonNameWithAffix(user),
+          }),
         );
       })
       .punchingMove(),
@@ -12615,7 +12851,11 @@ export function initMoves() {
       .attr(HighCritAttr)
       .makesContact(false),
     new ChargingAttackMove(MoveId.ELECTRO_SHOT, PokemonType.ELECTRIC, MoveCategory.SPECIAL, 130, 100, 10, -1, 0, 9)
-      .chargeText(i18next.t("moveTriggers:absorbedElectricity", { pokemonName: "{USER}" }))
+      .chargeText(
+        i18next.t("moveTriggers:absorbedElectricity", {
+          pokemonName: "{USER}",
+        }),
+      )
       .chargeAttr(StatStageChangeAttr, [Stat.SPATK], 1, true)
       .chargeAttr(WeatherInstantChargeAttr, [WeatherType.RAIN, WeatherType.HEAVY_RAIN]),
     new AttackMove(MoveId.TERA_STARSTORM, PokemonType.NORMAL, MoveCategory.SPECIAL, 120, 100, 10, -1, 0, 9)
