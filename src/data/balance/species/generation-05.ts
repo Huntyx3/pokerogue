@@ -722,6 +722,8 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.MOLD_BREAKER,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.ICE_BEAM],
+      [RELEARN_MOVE, MoveId.SURF],
       [1, MoveId.TACKLE],
       [5, MoveId.TAIL_WHIP],
       [5, MoveId.WATER_GUN],
