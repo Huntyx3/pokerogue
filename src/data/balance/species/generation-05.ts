@@ -1,6 +1,6 @@
 import { EVOLVE_MOVE, RELEARN_MOVE } from "#app/constants";
 import { globalScene } from "#app/global-scene";
-import { /*EvoCondKey, EvolutionItem,*/ SpeciesEvolution } from "#balance/pokemon-evolutions";
+import { EvoCondKey, /*EvolutionItem,*/ SpeciesEvolution } from "#balance/pokemon-evolutions";
 import { GrowthRate } from "#data/exp";
 import {
   MeloettaFormChangePostMoveTrigger,
@@ -195,7 +195,6 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.MULTISCALE,
     levelMoves: [
-      [RELEARN_MOVE, MoveId.ENDURE],
       [1, MoveId.TACKLE],
       [4, MoveId.LEER],
       [5, MoveId.VINE_WHIP],
@@ -722,8 +721,9 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.MOLD_BREAKER,
     levelMoves: [
-      [RELEARN_MOVE, MoveId.ICE_BEAM],
-      [RELEARN_MOVE, MoveId.SURF],
+      [RELEARN_MOVE, MoveId.ICE_BEAM], // TM
+      [RELEARN_MOVE, MoveId.SURF], // TM
+      [RELEARN_MOVE, MoveId.NIGHT_SLASH], // TM
       [1, MoveId.TACKLE],
       [5, MoveId.TAIL_WHIP],
       [5, MoveId.WATER_GUN],
@@ -839,10 +839,12 @@ export function initGenerationFive(): SpeciesDataMapConfig {
       new SpeciesEvolution({
         speciesId: SpeciesId.SAMUROTT,
         level: 38,
+        condition: { key: EvoCondKey.MOVE, move: MoveId.FREEZE_DRY },
       }),
       new SpeciesEvolution({
         speciesId: SpeciesId.HISUI_SAMUROTT,
         level: 38,
+        condition: { key: EvoCondKey.MOVE, move: MoveId.DIRE_CLAW },
       }),
     ],
     passives: AbilityId.MOLD_BREAKER,
@@ -1065,6 +1067,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     passives: AbilityId.NO_GUARD,
     levelMoves: [
       [RELEARN_MOVE, MoveId.IRON_TAIL],
+      [RELEARN_MOVE, MoveId.POWER_UP_PUNCH], // TM
       [EVOLVE_MOVE, MoveId.CONFUSE_RAY],
       [1, MoveId.TACKLE],
       [1, MoveId.LEER],
@@ -1145,6 +1148,8 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.BALL_FETCH,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.RETURN], // TM
+      [RELEARN_MOVE, MoveId.ENDURE], // TM
       [1, MoveId.TACKLE],
       [1, MoveId.LEER],
       [1, MoveId.ODOR_SLEUTH],
@@ -1343,6 +1348,9 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.PICKUP,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.PLAY_ROUGH], // TM
+      [RELEARN_MOVE, MoveId.HONE_CLAWS], // TM
+      [RELEARN_MOVE, MoveId.ENDURE], // TM
       [1, MoveId.SCRATCH],
       [1, MoveId.SAND_ATTACK],
       [1, MoveId.LICK],
@@ -1452,7 +1460,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     }),
     starter: SpeciesId.PURRLOIN,
     evolutions: [],
-    passives: AbilityId.PICKUP,
+    passives: AbilityId.HUGE_POWER,
     levelMoves: [
       [1, MoveId.SCRATCH],
       [1, MoveId.SAND_ATTACK],
@@ -1639,6 +1647,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     evolutions: [],
     passives: AbilityId.WELL_BAKED_BODY,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.POWER_UP_PUNCH], // TM
       [1, MoveId.SCRATCH],
       [1, MoveId.LEECH_SEED],
       [1, MoveId.PLAY_NICE],
@@ -1890,6 +1899,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.SAP_SIPPER,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.ICE_BEAM], // TM
       [1, MoveId.SCRATCH],
       [1, MoveId.WATER_SPORT],
       [1, MoveId.AQUA_RING],
@@ -2076,6 +2086,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.NEUTRALIZING_GAS,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.SHADOW_BALL], // TM
       [1, MoveId.DEFENSE_CURL],
       [1, MoveId.PSYWAVE],
       [1, MoveId.STORED_POWER],
@@ -2251,6 +2262,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.SNIPER,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.NIGHT_SLASH], // TM
       [1, MoveId.GUST],
       [1, MoveId.GROWL],
       [4, MoveId.LEER],
@@ -2388,6 +2400,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     evolutions: [],
     passives: AbilityId.SNIPER,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.BRAVE_BIRD], // TM
       [1, MoveId.GUST],
       [1, MoveId.GROWL],
       [4, MoveId.LEER],
@@ -2438,6 +2451,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.ELECTRIC_SURGE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.BOUNCE], // TM
       [1, MoveId.QUICK_ATTACK],
       [4, MoveId.TAIL_WHIP],
       [8, MoveId.CHARGE],
@@ -2535,6 +2549,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     evolutions: [],
     passives: AbilityId.ELECTRIC_SURGE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.HIGH_HORSEPOWER], // TM
       [1, MoveId.QUICK_ATTACK],
       [4, MoveId.TAIL_WHIP],
       [8, MoveId.CHARGE],
@@ -2594,6 +2609,8 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.SOLID_ROCK,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.EARTHQUAKE], // TM
+      [RELEARN_MOVE, MoveId.ROCK_POLISH], // TM
       [1, MoveId.SAND_ATTACK],
       [1, MoveId.TACKLE],
       [4, MoveId.HARDEN],
@@ -2798,6 +2815,8 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.OPPORTUNIST,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.CHARGE_BEAM], // TM
+      [RELEARN_MOVE, MoveId.HEAT_WAVE], // TM
       [1, MoveId.GUST],
       [1, MoveId.ATTRACT],
       [1, MoveId.ODOR_SLEUTH],
@@ -2973,6 +2992,8 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.RARE,
     passives: AbilityId.STURDY,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.EARTHQUAKE], // TM
+      [RELEARN_MOVE, MoveId.SWORDS_DANCE], // TM
       [1, MoveId.SCRATCH],
       [1, MoveId.MUD_SLAP],
       [1, MoveId.MUD_SPORT],
@@ -3262,6 +3283,10 @@ export function initGenerationFive(): SpeciesDataMapConfig {
       1: AbilityId.FAIRY_AURA,
     },
     levelMoves: [
+      [RELEARN_MOVE, MoveId.SURF], // TM
+      [RELEARN_MOVE, MoveId.FLAMETHROWER], // TM
+      [RELEARN_MOVE, MoveId.FIRE_BLAST], // TM
+      [RELEARN_MOVE, MoveId.CHARGE_BEAM], // TM
       [1, MoveId.POUND],
       [1, MoveId.GROWL],
       [1, MoveId.HELPING_HAND],
@@ -3404,6 +3429,9 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.RARE,
     passives: AbilityId.ROCKY_PAYLOAD,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.POWER_UP_PUNCH], // TM
+      [RELEARN_MOVE, MoveId.KNOCK_OFF], // TM
+      [RELEARN_MOVE, MoveId.ROCK_SLIDE], // TM
       [RELEARN_MOVE, MoveId.SLAM],
       [1, MoveId.POUND],
       [1, MoveId.LEER],
@@ -3777,6 +3805,9 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     evolutions: [],
     passives: AbilityId.POISON_HEAL,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.POWER_UP_PUNCH], // TM
+      [RELEARN_MOVE, MoveId.POISON_JAB], // TM
+      [RELEARN_MOVE, MoveId.EARTHQUAKE], // TM
       [EVOLVE_MOVE, MoveId.DRAIN_PUNCH],
       [1, MoveId.GROWL],
       [1, MoveId.SUPERSONIC],
@@ -3854,6 +3885,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.RARE,
     passives: AbilityId.STAMINA,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.POWER_UP_PUNCH], // TM
       [1, MoveId.BIND],
       [1, MoveId.LEER],
       [1, MoveId.SEISMIC_TOSS],
@@ -3969,6 +4001,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.RARE,
     passives: AbilityId.SCRAPPY,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.THROAT_CHOP], // TM
       [1, MoveId.LEER],
       [1, MoveId.ROCK_SMASH],
       [3, MoveId.BIDE],
@@ -4508,6 +4541,9 @@ export function initGenerationFive(): SpeciesDataMapConfig {
       1: AbilityId.SPEED_BOOST,
     },
     levelMoves: [
+      [RELEARN_MOVE, MoveId.EARTHQUAKE], // TM
+      [RELEARN_MOVE, MoveId.ROCK_SLIDE], // TM
+      [RELEARN_MOVE, MoveId.SWORDS_DANCE], // TM
       [EVOLVE_MOVE, MoveId.BATON_PASS],
       [1, MoveId.DEFENSE_CURL],
       [1, MoveId.ROLLOUT],
@@ -4593,8 +4629,9 @@ export function initGenerationFive(): SpeciesDataMapConfig {
       }),
     ],
     eggTier: EggTier.COMMON,
-    passives: AbilityId.FLUFFY,
+    passives: AbilityId.SERENE_GRACE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.DAZZLING_GLEAM], // TM
       [1, MoveId.ABSORB],
       [1, MoveId.GROWTH],
       [1, MoveId.FAIRY_WIND],
@@ -4688,8 +4725,10 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     }),
     starter: SpeciesId.COTTONEE,
     evolutions: [],
-    passives: AbilityId.FLUFFY,
+    passives: AbilityId.SERENE_GRACE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.MOONBLAST], // TM
+      [RELEARN_MOVE, MoveId.PSYCHIC], // TM
       [RELEARN_MOVE, MoveId.SOLAR_BEAM],
       [RELEARN_MOVE, MoveId.STUN_SPORE],
       [RELEARN_MOVE, MoveId.CHARM],
@@ -4759,15 +4798,18 @@ export function initGenerationFive(): SpeciesDataMapConfig {
       new SpeciesEvolution({
         speciesId: SpeciesId.LILLIGANT,
         level: 25,
+        condition: { key: EvoCondKey.MOVE, move: MoveId.FIERY_DANCE },
       }),
       new SpeciesEvolution({
         speciesId: SpeciesId.HISUI_LILLIGANT,
         level: 25,
+        condition: { key: EvoCondKey.MOVE, move: MoveId.THUNDEROUS_KICK },
       }),
     ],
     eggTier: EggTier.COMMON,
     passives: AbilityId.FLOWER_VEIL,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.GIGA_DRAIN], // TM
       [1, MoveId.ABSORB],
       [1, MoveId.GROWTH],
       [1, MoveId.AROMATHERAPY],
@@ -4981,6 +5023,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
       1: AbilityId.MOXIE,
     },
     levelMoves: [
+      [RELEARN_MOVE, MoveId.LIQUIDATION], // TM
       [RELEARN_MOVE, MoveId.UPROAR],
       [1, MoveId.TAIL_WHIP],
       [1, MoveId.WATER_GUN],
@@ -5092,6 +5135,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.RARE,
     passives: AbilityId.TOUGH_CLAWS,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.DIG], // TM
       [1, MoveId.LEER],
       [1, MoveId.RAGE],
       [1, MoveId.POWER_TRIP],
@@ -5213,6 +5257,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     evolutions: [new SpeciesEvolution({ speciesId: SpeciesId.KROOKODILE, level: 33 })],
     passives: AbilityId.TOUGH_CLAWS,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.POWER_UP_PUNCH], // TM
       [1, MoveId.LEER],
       [1, MoveId.RAGE],
       [1, MoveId.POWER_TRIP],
@@ -5283,6 +5328,8 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     evolutions: [],
     passives: AbilityId.TOUGH_CLAWS,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.HIGH_HORSEPOWER], // TM
+      [RELEARN_MOVE, MoveId.DARKEST_LARIAT], // TM
       [1, MoveId.LEER],
       [1, MoveId.RAGE],
       [1, MoveId.POWER_TRIP],
@@ -5353,6 +5400,11 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.RARE,
     passives: AbilityId.MOLD_BREAKER,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.DIG], // TM
+      [RELEARN_MOVE, MoveId.FLAMETHROWER], // TM
+      [RELEARN_MOVE, MoveId.FIRE_BLAST], // TM
+      [RELEARN_MOVE, MoveId.ZEN_HEADBUTT], // TM
+      [RELEARN_MOVE, MoveId.ROCK_SLIDE], // TM
       [1, MoveId.TACKLE],
       [1, MoveId.EMBER],
       [3, MoveId.ROLLOUT],
@@ -5529,6 +5581,9 @@ export function initGenerationFive(): SpeciesDataMapConfig {
       1: AbilityId.PSYCHIC_SURGE,
     },
     levelMoves: [
+      [RELEARN_MOVE, MoveId.EARTHQUAKE], // TM
+      [RELEARN_MOVE, MoveId.PSYCHIC], // TM
+      [RELEARN_MOVE, MoveId.STONE_EDGE], // TM
       [EVOLVE_MOVE, MoveId.HAMMER_ARM],
       [1, MoveId.TACKLE],
       [1, MoveId.EMBER],
@@ -5609,6 +5664,8 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.WELL_BAKED_BODY,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.GIGA_DRAIN], // TM
+      [RELEARN_MOVE, MoveId.ENERGY_BALL], // TM
       [RELEARN_MOVE, MoveId.AFTER_YOU],
       [1, MoveId.PECK],
       [1, MoveId.ABSORB],
@@ -5715,6 +5772,9 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.ROCKY_PAYLOAD,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.EARTHQUAKE], // TM
+      [RELEARN_MOVE, MoveId.STONE_EDGE], // TM
+      [RELEARN_MOVE, MoveId.SWORDS_DANCE], // TM
       [1, MoveId.SAND_ATTACK],
       [1, MoveId.FURY_CUTTER],
       [5, MoveId.WITHDRAW],
@@ -5870,6 +5930,8 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.UNBURDEN,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.IRON_HEAD], // TM
+      [RELEARN_MOVE, MoveId.POWER_UP_PUNCH], // TM
       [RELEARN_MOVE, MoveId.PROTECT],
       [1, MoveId.HEADBUTT],
       [1, MoveId.LEER],
@@ -6135,6 +6197,8 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.RARE,
     passives: AbilityId.FLARE_BOOST,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.CHARGE_BEAM], // TM
+      [RELEARN_MOVE, MoveId.ENDURE], // TM
       [1, MoveId.GUST],
       [1, MoveId.PSYWAVE],
       [1, MoveId.MIRACLE_EYE],
@@ -6261,6 +6325,8 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.PURIFYING_SALT,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.NASTY_PLOT], // TM
+      [RELEARN_MOVE, MoveId.ENERGY_BALL], // TM
       [1, MoveId.CONFUSION],
       [1, MoveId.PROTECT],
       [1, MoveId.ASTONISH],
@@ -6369,6 +6435,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     evolutions: [],
     passives: AbilityId.PURIFYING_SALT,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.GIGA_DRAIN], // TM
       [EVOLVE_MOVE, MoveId.SCARY_FACE],
       [EVOLVE_MOVE, MoveId.SHADOW_CLAW],
       [1, MoveId.CONFUSION],
@@ -6439,6 +6506,8 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.RARE,
     passives: AbilityId.WATER_ABSORB,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.EARTHQUAKE], // TM
+      [RELEARN_MOVE, MoveId.STONE_EDGE], // TM
       [1, MoveId.WATER_GUN],
       [1, MoveId.WITHDRAW],
       [1, MoveId.BIDE],
@@ -6611,6 +6680,8 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.RARE,
     passives: AbilityId.MULTISCALE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.HONE_CLAWS], // TM
+      [RELEARN_MOVE, MoveId.STONE_EDGE], // TM
       [1, MoveId.LEER],
       [1, MoveId.QUICK_ATTACK],
       [1, MoveId.DOUBLE_TEAM],
@@ -6918,9 +6989,9 @@ export function initGenerationFive(): SpeciesDataMapConfig {
           type2: PokemonType.STEEL,
           height: 21,
           weight: 999.9,
-          ability1: AbilityId.TOXIC_DEBRIS,
-          ability2: AbilityId.TOXIC_DEBRIS,
-          abilityHidden: AbilityId.TOXIC_DEBRIS,
+          ability1: AbilityId.STENCH,
+          ability2: AbilityId.STENCH,
+          abilityHidden: AbilityId.STENCH,
           baseTotal: 574,
           baseHp: 115,
           baseAtk: 121,
@@ -6950,6 +7021,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
       1: AbilityId.NEUTRALIZING_GAS,
     },
     levelMoves: [
+      [RELEARN_MOVE, MoveId.ROCK_POLISH], // TM
       [RELEARN_MOVE, MoveId.HARD_PRESS],
       [1, MoveId.POUND],
       [1, MoveId.POISON_GAS],
@@ -7219,6 +7291,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.FUR_COAT,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.THIEF], // TM
       [1, MoveId.POUND],
       [1, MoveId.BABY_DOLL_EYES],
       [3, MoveId.HELPING_HAND],
@@ -7392,6 +7465,9 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.UNNERVE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.SHADOW_BALL], // TM
+      [RELEARN_MOVE, MoveId.CHARGE_BEAM], // TM
+      [RELEARN_MOVE, MoveId.NASTY_PLOT], // TM
       [1, MoveId.POUND],
       [1, MoveId.CONFUSION],
       [3, MoveId.PLAY_NICE],
@@ -7878,6 +7954,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.DRIZZLE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.AIR_SLASH], // TM
       [1, MoveId.WATER_GUN],
       [3, MoveId.WATER_SPORT],
       [6, MoveId.DEFOG],
@@ -7975,6 +8052,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     evolutions: [],
     passives: AbilityId.DRIZZLE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.HYDRO_PUMP], // TM
       [1, MoveId.WATER_GUN],
       [3, MoveId.WATER_SPORT],
       [6, MoveId.DEFOG],

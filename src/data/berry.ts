@@ -65,13 +65,13 @@ export function getBerryPredicate(berryType: BerryType): BerryPredicate {
       return (pokemon: Pokemon) => {
         const hpRatioReq = new NumberHolder(0.25);
         applyAbAttrs("ReduceBerryUseThresholdAbAttr", { pokemon, hpRatioReq });
-        return pokemon.getHpRatio() < 0.25 && !pokemon.getTag(BattlerTagType.CRIT_BOOST);
+        return pokemon.getHpRatio() < hpRatioReq.value && !pokemon.getTag(BattlerTagType.CRIT_BOOST);
       };
     case BerryType.STARF:
       return (pokemon: Pokemon) => {
         const hpRatioReq = new NumberHolder(0.25);
         applyAbAttrs("ReduceBerryUseThresholdAbAttr", { pokemon, hpRatioReq });
-        return pokemon.getHpRatio() < 0.25 && !pokemon.hasAbility(AbilityId.CONTRARY);
+        return pokemon.getHpRatio() < hpRatioReq.value && !pokemon.hasAbility(AbilityId.CONTRARY);
       };
     case BerryType.LEPPA:
       return (pokemon: Pokemon) => {
@@ -92,7 +92,10 @@ export function getBerryEffectFunc(berryType: BerryType, berryPhase = false): Be
       case BerryType.ENIGMA:
         {
           const hpHealed = new NumberHolder(toDmgValue(consumer.getMaxHp() / 4));
-          applyAbAttrs("DoubleBerryEffectAbAttr", { pokemon: consumer, effectValue: hpHealed });
+          applyAbAttrs("DoubleBerryEffectAbAttr", {
+            pokemon: consumer,
+            effectValue: hpHealed,
+          });
           globalScene.phaseManager.unshiftNew("PokemonHealPhase", consumer.getBattlerIndex(), hpHealed.value, {
             message: i18next.t("battle:hpHealBerry", {
               pokemonNameWithAffix: getPokemonNameWithAffix(consumer),
@@ -121,11 +124,17 @@ export function getBerryEffectFunc(berryType: BerryType, berryPhase = false): Be
           // Offset BerryType such that LIECHI --> Stat.ATK = 1, GANLON --> Stat.DEF = 2, etc etc.
           const stat: BattleStat = berryType - BerryType.ENIGMA;
           const statStages = new NumberHolder(1);
-          applyAbAttrs("DoubleBerryEffectAbAttr", { pokemon: consumer, effectValue: statStages });
+          applyAbAttrs("DoubleBerryEffectAbAttr", {
+            pokemon: consumer,
+            effectValue: statStages,
+          });
           if (berryPhase) {
             const queuedChange = consumer.queuedBerryStatChanges.find(c => c.stat === stat);
             if (queuedChange == null) {
-              consumer.queuedBerryStatChanges.push({ stat, stages: statStages.value });
+              consumer.queuedBerryStatChanges.push({
+                stat,
+                stages: statStages.value,
+              });
             } else {
               queuedChange.stages += statStages.value;
             }
@@ -149,11 +158,17 @@ export function getBerryEffectFunc(berryType: BerryType, berryPhase = false): Be
         {
           const randStat = randSeedInt(Stat.SPD, Stat.ATK);
           const stages = new NumberHolder(2);
-          applyAbAttrs("DoubleBerryEffectAbAttr", { pokemon: consumer, effectValue: stages });
+          applyAbAttrs("DoubleBerryEffectAbAttr", {
+            pokemon: consumer,
+            effectValue: stages,
+          });
           if (berryPhase) {
             const queuedChange = consumer.queuedBerryStatChanges.find(c => c.stat === randStat);
             if (queuedChange == null) {
-              consumer.queuedBerryStatChanges.push({ stat: randStat, stages: stages.value });
+              consumer.queuedBerryStatChanges.push({
+                stat: randStat,
+                stages: stages.value,
+              });
             } else {
               queuedChange.stages += stages.value;
             }

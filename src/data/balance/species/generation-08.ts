@@ -13491,6 +13491,7 @@ export function initGenerationEight(): SpeciesDataMapConfig {
     evolutions: [],
     passives: AbilityId.FLOWER_VEIL,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.TRIPLE_AXEL], // TM
       [RELEARN_MOVE, MoveId.LEAF_STORM],
       [EVOLVE_MOVE, MoveId.VICTORY_DANCE],
       [1, MoveId.ABSORB],

@@ -1,19 +1,19 @@
-import { getRandomRivalPartyMemberFunc } from "#ai/rival-team-gen";
+// import { getRandomRivalPartyMemberFunc } from "#ai/rival-team-gen";
 import { timedEventManager } from "#app/global-event-manager";
 import { globalScene } from "#app/global-scene";
 import { speciesDataRegistry } from "#app/global-species-data-registry";
 import { signatureSpecies } from "#balance/signature-species";
 import { modifierTypes } from "#data/data-lists";
 import { doubleBattleDialogue } from "#data/double-battle-dialogue";
-import { Gender } from "#data/gender";
+// import { Gender } from "#data/gender";
 import type { PokemonSpecies, PokemonSpeciesFilter } from "#data/pokemon-species";
 import { AbilityId } from "#enums/ability-id";
 import type { EvoLevelThresholdKind } from "#enums/evo-level-threshold-kind";
-import { ClassicFixedBossWaves } from "#enums/fixed-boss-waves";
-import { MoveCategory } from "#enums/move-category";
-import { MoveId } from "#enums/move-id";
+// import { ClassicFixedBossWaves } from "#enums/fixed-boss-waves";
+// import { MoveCategory } from "#enums/move-category";
+// import { MoveId } from "#enums/move-id";
 import { PartyMemberStrength } from "#enums/party-member-strength";
-import { PokeballType } from "#enums/pokeball";
+// import { PokeballType } from "#enums/pokeball";
 import { PokemonType } from "#enums/pokemon-type";
 import { SpeciesId } from "#enums/species-id";
 import { TeraAIMode } from "#enums/tera-ai-mode";
@@ -1126,8 +1126,7 @@ export const trainerConfigs: TrainerConfigs = {
   [TrainerType.BAKER]: new TrainerConfig(++t)
     .setEncounterBgm(TrainerType.CLERK)
     .setMoneyMultiplier(1.35)
-    .setSpecialtyType(PokemonType.FIRE) // Ensures Rotom is in Heat form
-    ,/* .setSpeciesPools({
+    .setSpecialtyType(PokemonType.FIRE) /* .setSpeciesPools({
       [TrainerPoolTier.COMMON]: [
         SpeciesId.IGGLYBUFF,
         SpeciesId.SUNKERN,
@@ -1180,7 +1179,7 @@ export const trainerConfigs: TrainerConfigs = {
         SpeciesId.LARVESTA,
         SpeciesId.GALAR_SLOWPOKE,
       ],
-    }), */
+    }), */, // Ensures Rotom is in Heat form
   [TrainerType.BEAUTY]: new TrainerConfig(++t)
     .setMoneyMultiplier(1.55)
     .setEncounterBgm(TrainerType.PARASOL_LADY)
@@ -1445,8 +1444,8 @@ export const trainerConfigs: TrainerConfigs = {
       trainerPartyTemplates.TWO_WEAK_ONE_AVG,
       trainerPartyTemplates.THREE_AVG,
       trainerPartyTemplates.TWO_AVG_ONE_STRONG,
-    )
-    /* .setSpeciesPools({
+    ),
+  /* .setSpeciesPools({
       [TrainerPoolTier.COMMON]: [
         SpeciesId.RATTATA,
         SpeciesId.PIDGEY,
@@ -1529,8 +1528,7 @@ export const trainerConfigs: TrainerConfigs = {
         SpeciesId.CHIMCHAR,
         SpeciesId.PIPLUP,
       ],
-    }) */,
-  [TrainerType.CLERK]: new TrainerConfig(++t)
+    }) */ [TrainerType.CLERK]: new TrainerConfig(++t)
     .setHasGenders("Clerk Female")
     //.setHasDouble("Colleagues")
     .setEncounterBgm(TrainerType.CLERK)
@@ -1624,40 +1622,40 @@ export const trainerConfigs: TrainerConfigs = {
     .setHasGenders("Nurse", "lass")
     //.setHasDouble("Medical Team")
     .setMoneyMultiplier(3)
-    .setEncounterBgm(TrainerType.CLERK)
-    /* .setSpeciesFilter(s => !!s.getLevelMoves().find(plm => plm[1] === MoveId.HEAL_PULSE)) */,
-  [TrainerType.DRAGON_TAMER]: new TrainerConfig(++t)
-    .setMoneyMultiplier(1.65)
-    .setEncounterBgm(TrainerType.ACE_TRAINER)
-    .setPartyTemplates(
-      trainerPartyTemplates.THREE_AVG,
-      trainerPartyTemplates.TWO_STRONG,
-      trainerPartyTemplates.TWO_AVG_ONE_STRONG,
-      trainerPartyTemplates.TWO_AVG_SAME_ONE_STRONG,
-      trainerPartyTemplates.FOUR_WEAK,
-    )
-    .setSpecialtyType(PokemonType.DRAGON)
-    .setSpeciesPools([
-      SpeciesId.HORSEA,
-      SpeciesId.MAGIKARP,
-      SpeciesId.DRATINI,
-      SpeciesId.TRAPINCH,
-      SpeciesId.SWABLU,
-      SpeciesId.BAGON,
-      SpeciesId.GIBLE,
-      SpeciesId.AXEW,
-      SpeciesId.DRUDDIGON,
-      SpeciesId.DEINO,
-      SpeciesId.SKRELP,
-      SpeciesId.TYRUNT,
-      SpeciesId.GOOMY,
-      SpeciesId.NOIBAT,
-      SpeciesId.DRAMPA,
-      SpeciesId.JANGMO_O,
-      SpeciesId.APPLIN,
-      SpeciesId.DREEPY,
-      SpeciesId.FRIGIBAX,
-    ]),
+    .setEncounterBgm(TrainerType.CLERK),
+  /* .setSpeciesFilter(s => !!s.getLevelMoves().find(plm => plm[1] === MoveId.HEAL_PULSE)) */ [TrainerType.DRAGON_TAMER]:
+    new TrainerConfig(++t)
+      .setMoneyMultiplier(1.65)
+      .setEncounterBgm(TrainerType.ACE_TRAINER)
+      .setPartyTemplates(
+        trainerPartyTemplates.THREE_AVG,
+        trainerPartyTemplates.TWO_STRONG,
+        trainerPartyTemplates.TWO_AVG_ONE_STRONG,
+        trainerPartyTemplates.TWO_AVG_SAME_ONE_STRONG,
+        trainerPartyTemplates.FOUR_WEAK,
+      )
+      .setSpecialtyType(PokemonType.DRAGON)
+      .setSpeciesPools([
+        SpeciesId.HORSEA,
+        SpeciesId.MAGIKARP,
+        SpeciesId.DRATINI,
+        SpeciesId.TRAPINCH,
+        SpeciesId.SWABLU,
+        SpeciesId.BAGON,
+        SpeciesId.GIBLE,
+        SpeciesId.AXEW,
+        SpeciesId.DRUDDIGON,
+        SpeciesId.DEINO,
+        SpeciesId.SKRELP,
+        SpeciesId.TYRUNT,
+        SpeciesId.GOOMY,
+        SpeciesId.NOIBAT,
+        SpeciesId.DRAMPA,
+        SpeciesId.JANGMO_O,
+        SpeciesId.APPLIN,
+        SpeciesId.DREEPY,
+        SpeciesId.FRIGIBAX,
+      ]),
   [TrainerType.FAIRY_TALE_GIRL]: new TrainerConfig(++t)
     .setMoneyMultiplier(1.2)
     .setEncounterBgm(TrainerType.PSYCHIC)
@@ -1669,9 +1667,8 @@ export const trainerConfigs: TrainerConfigs = {
       trainerPartyTemplates.TWO_STRONG,
       trainerPartyTemplates.FOUR_WEAK,
     )
-    .setSpecialtyType(PokemonType.FAIRY)
-    /* .setSpeciesFilter(s => s.isOfType(PokemonType.FAIRY)) */,
-  [TrainerType.FIREBREATHER]: new TrainerConfig(++t)
+    .setSpecialtyType(PokemonType.FAIRY),
+  /* .setSpeciesFilter(s => s.isOfType(PokemonType.FAIRY)) */ [TrainerType.FIREBREATHER]: new TrainerConfig(++t)
     .setMoneyMultiplier(1.4)
     .setEncounterBgm(TrainerType.ROUGHNECK)
     //.setSpeciesFilter(s => [SpeciesId.KOFFING, SpeciesId.WEEZING].includes(s.speciesId) || s.isOfType(PokemonType.FIRE))
@@ -1686,8 +1683,8 @@ export const trainerConfigs: TrainerConfigs = {
       trainerPartyTemplates.TWO_AVG,
       trainerPartyTemplates.ONE_STRONG,
       trainerPartyTemplates.FOUR_WEAK,
-    )
-    /* .setSpeciesPools({
+    ),
+  /* .setSpeciesPools({
       [TrainerPoolTier.COMMON]: [
         SpeciesId.TENTACOOL,
         SpeciesId.MAGIKARP,
@@ -1725,8 +1722,7 @@ export const trainerConfigs: TrainerConfigs = {
         SpeciesId.VELUZA,
       ],
       [TrainerPoolTier.SUPER_RARE]: [SpeciesId.LAPRAS, SpeciesId.FEEBAS, SpeciesId.RELICANTH, SpeciesId.DONDOZO],
-    }) */,
-  [TrainerType.GUITARIST]: new TrainerConfig(++t)
+    }) */ [TrainerType.GUITARIST]: new TrainerConfig(++t)
     .setMoneyMultiplier(1.2)
     .setEncounterBgm(TrainerType.ROUGHNECK)
     .setSpecialtyType(PokemonType.ELECTRIC),
@@ -1876,7 +1872,8 @@ export const trainerConfigs: TrainerConfigs = {
       trainerPartyTemplates.ONE_STRONG,
       trainerPartyTemplates.TWO_AVG,
       trainerPartyTemplates.TWO_WEAK_ONE_AVG,
-    ),/*
+    ),
+  /*
     .setSpeciesPools({
       [TrainerPoolTier.COMMON]: [
         SpeciesId.VULPIX,
@@ -1901,8 +1898,8 @@ export const trainerConfigs: TrainerConfigs = {
       trainerPartyTemplates.TWO_AVG,
       trainerPartyTemplates.FOUR_WEAK,
       trainerPartyTemplates.ONE_STRONG,
-    )
-    /* .setSpeciesPools({
+    ),
+  /* .setSpeciesPools({
       [TrainerPoolTier.COMMON]: [
         SpeciesId.PSYDUCK,
         SpeciesId.POLIWAG,
@@ -1970,8 +1967,7 @@ export const trainerConfigs: TrainerConfigs = {
         SpeciesId.HISUI_BASCULIN,
       ],
       [TrainerPoolTier.ULTRA_RARE]: [SpeciesId.TORNADUS, SpeciesId.THUNDURUS],
-    }) */,
-  [TrainerType.PILOT]: new TrainerConfig(++t)
+    }) */ [TrainerType.PILOT]: new TrainerConfig(++t)
     .setMoneyMultiplier(1.75)
     .setEncounterBgm(TrainerType.CLERK)
     .setPartyTemplates(
@@ -1997,7 +1993,7 @@ export const trainerConfigs: TrainerConfigs = {
     .setEncounterBgm(TrainerType.YOUNGSTER)
     .setHasGenders("Preschooler Female", "lass")
     //.setHasDouble("Preschoolers")
-    .setPartyTemplates(trainerPartyTemplates.THREE_WEAK, trainerPartyTemplates.TWO_WEAK_SAME_ONE_AVG)
+    .setPartyTemplates(trainerPartyTemplates.THREE_WEAK, trainerPartyTemplates.TWO_WEAK_SAME_ONE_AVG),
   /*.setSpeciesPools({
       [TrainerPoolTier.COMMON]: [
         SpeciesId.CATERPIE,
@@ -2022,8 +2018,7 @@ export const trainerConfigs: TrainerConfigs = {
       ],
       [TrainerPoolTier.RARE]: [SpeciesId.RALTS, SpeciesId.RIOLU, SpeciesId.JOLTIK, SpeciesId.TANDEMAUS],
       [TrainerPoolTier.SUPER_RARE]: [SpeciesId.DARUMAKA, SpeciesId.TINKATINK],
-    })*/,
-  [TrainerType.PSYCHIC]: new TrainerConfig(++t)
+    })*/ [TrainerType.PSYCHIC]: new TrainerConfig(++t)
     .setHasGenders("Psychic Female")
     //.setHasDouble("Psychics")
     .setMoneyMultiplier(1.4)
@@ -2034,8 +2029,8 @@ export const trainerConfigs: TrainerConfigs = {
       trainerPartyTemplates.TWO_WEAK_SAME_ONE_AVG,
       trainerPartyTemplates.ONE_STRONGER,
     )
-    .setSpecialtyType(PokemonType.PSYCHIC)
-    /* .setSpeciesPools({
+    .setSpecialtyType(PokemonType.PSYCHIC),
+  /* .setSpeciesPools({
       [TrainerPoolTier.COMMON]: [
         SpeciesId.ABRA,
         SpeciesId.DROWZEE,
@@ -2058,8 +2053,7 @@ export const trainerConfigs: TrainerConfigs = {
       ],
       [TrainerPoolTier.RARE]: [SpeciesId.GIRAFARIG, SpeciesId.BALTOY, SpeciesId.SIGILYPH, SpeciesId.ELGYEM],
       [TrainerPoolTier.SUPER_RARE]: [SpeciesId.ESPEON, SpeciesId.STANTLER, SpeciesId.BELDUM],
-    }) */,
-  [TrainerType.RANGER]: new TrainerConfig(++t)
+    }) */ [TrainerType.RANGER]: new TrainerConfig(++t)
     .setMoneyMultiplier(1.4)
     .setName("Pokémon Ranger")
     .setEncounterBgm(TrainerType.BACKPACKER)
@@ -2216,7 +2210,7 @@ export const trainerConfigs: TrainerConfigs = {
       .setHasGenders("Scientist Female")
       //.setHasDouble("Scientists")
       .setMoneyMultiplier(1.7)
-      .setEncounterBgm(TrainerType.SCIENTIST)
+      .setEncounterBgm(TrainerType.SCIENTIST),
   /*.setSpeciesPools({
       [TrainerPoolTier.COMMON]: [
         SpeciesId.MAGNEMITE,
@@ -2261,8 +2255,7 @@ export const trainerConfigs: TrainerConfigs = {
         SpeciesId.DRACOZOLT,
       ],
       [TrainerPoolTier.ULTRA_RARE]: [SpeciesId.MELTAN],
-    })*/,
-  [TrainerType.SCUBA_DIVER]: new TrainerConfig(++t)
+    })*/ [TrainerType.SCUBA_DIVER]: new TrainerConfig(++t)
     .setHasGenders("Free Diver")
     .setMoneyMultiplier(1.5)
     .setEncounterBgm(TrainerType.PARASOL_LADY)
@@ -3739,8 +3732,8 @@ export const trainerConfigs: TrainerConfigs = {
   [TrainerType.BRUNO]: new TrainerConfig(++t)
     .initForEliteFour(signatureSpecies["BRUNO"], true, PokemonType.FIGHTING, 1)
     .setBattleBgm("battle_kanto_gym")
-    .setMixedBattleBgm("battle_kanto_gym")
-    /* .setPartyMemberFunc(
+    .setMixedBattleBgm("battle_kanto_gym"),
+  /* .setPartyMemberFunc(
       0,
       getRandomPartyMemberFunc([SpeciesId.HITMONLEE, SpeciesId.HITMONCHAN], TrainerSlot.TRAINER, true, p => {
         p.abilityIndex = 1; // Reckless Hitmonlee, Iron Fist Hitmonchan
@@ -3771,8 +3764,7 @@ export const trainerConfigs: TrainerConfigs = {
         p.setBoss(true, 2);
         p.generateAndPopulateMoveset();
       }),
-    ) */,
-  [TrainerType.AGATHA]: new TrainerConfig(++t)
+    ) */ [TrainerType.AGATHA]: new TrainerConfig(++t)
     .initForEliteFour(signatureSpecies["AGATHA"], false, PokemonType.GHOST, 1)
     .setBattleBgm("battle_kanto_gym")
     .setMixedBattleBgm("battle_kanto_gym"),
@@ -5538,7 +5530,7 @@ export const trainerConfigs: TrainerConfigs = {
           m => m.type === PokemonType.FLYING && m.category === MoveCategory.PHYSICAL,
         );
       }),
-    )*/
+    )
     .setPartyMemberFunc(
       4,
       getRandomPartyMemberFunc([SpeciesId.MIRAIDON], TrainerSlot.TRAINER, true, p => {
@@ -5555,7 +5547,7 @@ export const trainerConfigs: TrainerConfigs = {
         p.gender = Gender.MALE;
         p.generateName();
       }),
-    )
+    )*/
     .setInstantTera(3), // Tera Flying Kingambit
   [TrainerType.NEMONA]: new TrainerConfig(++t)
     .initForChampion(false)
