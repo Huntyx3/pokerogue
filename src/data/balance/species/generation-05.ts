@@ -8110,8 +8110,9 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     starterCost: 3,
     evolutions: [new SpeciesEvolution({ speciesId: SpeciesId.VANILLISH, level: 19 })],
     eggTier: EggTier.COMMON,
-    passives: AbilityId.REFRIGERATE,
+    passives: AbilityId.SNOW_WARNING,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.BLIZZARD], // TM
       [1, MoveId.HARDEN],
       [1, MoveId.POWDER_SNOW],
       [1, MoveId.ASTONISH],
@@ -8198,7 +8199,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     }),
     starter: SpeciesId.VANILLITE,
     evolutions: [new SpeciesEvolution({ speciesId: SpeciesId.VANILLUXE, level: 36 })],
-    passives: AbilityId.REFRIGERATE,
+    passives: AbilityId.SNOW_WARNING,
     levelMoves: [
       [1, MoveId.HARDEN],
       [1, MoveId.POWDER_SNOW],
@@ -8684,6 +8685,8 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.SERENE_GRACE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.ENDURE], // TM
+      [RELEARN_MOVE, MoveId.CHARGE_BEAM], // TM
       [1, MoveId.THUNDER_SHOCK],
       [4, MoveId.QUICK_ATTACK],
       [7, MoveId.TAIL_WHIP],
@@ -8799,6 +8802,9 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.QUICK_DRAW,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.SWORDS_DANCE], // TM
+      [RELEARN_MOVE, MoveId.DRILL_RUN], // TM
+      [RELEARN_MOVE, MoveId.MEGAHORN], // TM
       [1, MoveId.LEER],
       [1, MoveId.PECK],
       [4, MoveId.FURY_CUTTER],

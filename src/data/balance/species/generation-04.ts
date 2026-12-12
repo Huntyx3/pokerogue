@@ -15,6 +15,7 @@ import { AbilityId } from "#enums/ability-id";
 import { EggTier } from "#enums/egg-type";
 import { FormChangeItem } from "#enums/form-change-item";
 import { MoveId } from "#enums/move-id";
+import { NATURE_PHYS } from "#enums/nature";
 import { PokemonType } from "#enums/pokemon-type";
 import { SpeciesFormKey } from "#enums/species-form-key";
 import { SpeciesId } from "#enums/species-id";
@@ -5383,6 +5384,12 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     passives: AbilityId.ARENA_TRAP,
     levelMoves: [
       [RELEARN_MOVE, MoveId.EARTHQUAKE], // TM
+      [RELEARN_MOVE, MoveId.ROCK_SLIDE], // TM
+      [RELEARN_MOVE, MoveId.STONE_EDGE], // TM
+      [RELEARN_MOVE, MoveId.DRAGON_PULSE], // TM
+      [RELEARN_MOVE, MoveId.FLAMETHROWER], // TM
+      [RELEARN_MOVE, MoveId.FIRE_BLAST], // TM
+      [RELEARN_MOVE, MoveId.EARTH_POWER], // TM
       [1, MoveId.TACKLE],
       [1, MoveId.SAND_TOMB],
       [6, MoveId.SAND_ATTACK],
@@ -5614,7 +5621,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
         preFormKey: "",
         evoFormKey: SpeciesFormKey.MEGA,
         trigger: new SpeciesFormChangeTimeOfDayTrigger(TimeOfDay.DAWN, TimeOfDay.DAY, TimeOfDay.DUSK, TimeOfDay.NIGHT),
-        conditions: [new SpeciesFormChangeCondition(p => p.level >= 60)],
+        conditions: [new SpeciesFormChangeCondition(p => p.level >= 60 && p.nature in NATURE_PHYS)],
       }),
       new SpeciesFormChange({
         speciesId: SpeciesId.GARCHOMP,
@@ -5852,6 +5859,8 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     passives: AbilityId.MINDS_EYE,
     levelMoves: [
       [RELEARN_MOVE, MoveId.POWER_UP_PUNCH], // TM
+      [RELEARN_MOVE, MoveId.NASTY_PLOT], // TM
+      [RELEARN_MOVE, MoveId.AURA_SPHERE], // TM
       [1, MoveId.QUICK_ATTACK],
       [1, MoveId.FORESIGHT],
       [1, MoveId.ENDURE],
@@ -6048,7 +6057,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
         preFormKey: "",
         evoFormKey: SpeciesFormKey.MEGA,
         trigger: new SpeciesFormChangeTimeOfDayTrigger(TimeOfDay.DAWN, TimeOfDay.DAY, TimeOfDay.DUSK, TimeOfDay.NIGHT),
-        conditions: [new SpeciesFormChangeCondition(p => p.level >= 52)],
+        conditions: [new SpeciesFormChangeCondition(p => p.level >= 52 && p.nature in NATURE_PHYS)],
       }),
       new SpeciesFormChange({
         speciesId: SpeciesId.LUCARIO,

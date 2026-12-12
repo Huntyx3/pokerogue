@@ -25,3 +25,33 @@ export enum Nature {
   CAREFUL,
   QUIRKY,
 }
+
+export const NATURE_PHYS = [
+  Nature.HARDY,
+  Nature.LONELY,
+  Nature.BRAVE,
+  Nature.ADAMANT,
+  Nature.NAUGHTY,
+  Nature.DOCILE,
+  Nature.RELAXED,
+  Nature.IMPISH,
+  Nature.LAX,
+  Nature.JOLLY,
+  Nature.NAIVE,
+  Nature.CAREFUL,
+];
+
+export const NATURE_SPEC = [
+  Nature.BOLD,
+  Nature.TIMID,
+  Nature.HASTY,
+  Nature.SERIOUS,
+  Nature.MODEST,
+  Nature.MILD,
+  Nature.QUIET,
+  Nature.RASH,
+  Nature.CALM,
+  Nature.GENTLE,
+  Nature.SASSY,
+  Nature.QUIRKY,
+];
