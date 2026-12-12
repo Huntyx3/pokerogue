@@ -5,7 +5,9 @@ import { GrowthRate } from "#data/exp";
 import {
   SpeciesFormChangeAbilityTrigger,
   SpeciesFormChangeActiveTrigger,
+  SpeciesFormChangeArenaResetTrigger,
   SpeciesFormChangePreMoveTrigger,
+  SpeciesFormChangePreSummonTrigger,
   SpeciesFormChangeTimeOfDayTrigger,
   //SpeciesFormChangeCompoundTrigger,
   //SpeciesFormChangeItemTrigger,
