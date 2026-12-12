@@ -306,6 +306,7 @@ export function initGenerationTwo(): SpeciesDataMapConfig {
       MoveId.DRAGON_TAIL,
       MoveId.PETAL_BLIZZARD,
       MoveId.BODY_PRESS,
+      MoveId.POLLEN_PUFF,
     ],
   };
   generationTwoSpeciesData[SpeciesId.CYNDAQUIL] = {
@@ -1578,6 +1579,7 @@ export function initGenerationTwo(): SpeciesDataMapConfig {
       MoveId.SMART_STRIKE,
       MoveId.STOMPING_TANTRUM,
       MoveId.FIRST_IMPRESSION,
+      MoveId.ASSURANCE,
     ],
   };
   generationTwoSpeciesData[SpeciesId.CROBAT] = {
@@ -2910,6 +2912,7 @@ export function initGenerationTwo(): SpeciesDataMapConfig {
       MoveId.METEOR_BEAM,
       MoveId.DRAGON_CHEER,
       MoveId.SUPERCELL_SLAM,
+      MoveId.RISING_VOLTAGE,
     ],
   };
   generationTwoSpeciesData[SpeciesId.BELLOSSOM] = {
@@ -7777,7 +7780,7 @@ export function initGenerationTwo(): SpeciesDataMapConfig {
     starterCost: 2,
     evolutions: [new SpeciesEvolution({ speciesId: SpeciesId.OCTILLERY, level: 27 })],
     eggTier: EggTier.COMMON,
-    passives: AbilityId.SIMPLE,
+    passives: AbilityId.SPECIAL_ORDER,
     levelMoves: [
       [1, MoveId.WATER_GUN],
       [1, MoveId.HELPING_HAND],
@@ -7882,7 +7885,7 @@ export function initGenerationTwo(): SpeciesDataMapConfig {
     }),
     starter: SpeciesId.REMORAID,
     evolutions: [],
-    passives: AbilityId.SIMPLE,
+    passives: AbilityId.SPECIAL_ORDER,
     levelMoves: [
       [EVOLVE_MOVE, MoveId.OCTAZOOKA],
       [1, MoveId.WRAP],
@@ -8551,7 +8554,14 @@ export function initGenerationTwo(): SpeciesDataMapConfig {
       [60, MoveId.NASTY_PLOT],
       [62, MoveId.INFERNO],
     ],
-    tms: [MoveId.HYPER_BEAM, MoveId.STRENGTH, MoveId.ENDEAVOR, MoveId.GIGA_IMPACT, MoveId.THROAT_CHOP],
+    tms: [
+      MoveId.HYPER_BEAM,
+      MoveId.STRENGTH,
+      MoveId.ENDEAVOR,
+      MoveId.GIGA_IMPACT,
+      MoveId.THROAT_CHOP,
+      MoveId.SCORCHING_SANDS,
+    ],
   };
   generationTwoSpeciesData[SpeciesId.KINGDRA] = {
     species: new PokemonSpecies({
@@ -8827,6 +8837,7 @@ export function initGenerationTwo(): SpeciesDataMapConfig {
     ],
     passives: AbilityId.TRANSISTOR,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.SELF_DESTRUCT], // ZA / Champions
       [1, MoveId.TACKLE],
       [1, MoveId.DEFENSE_CURL],
       [1, MoveId.CONVERSION],
