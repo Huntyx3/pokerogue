@@ -10146,6 +10146,10 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       3: AbilityId.SLUSH_RUSH,
     },
     levelMoves: [
+      [RELEARN_MOVE, MoveId.THUNDERBOLT], // TM
+      [RELEARN_MOVE, MoveId.THUNDER], // TM
+      [RELEARN_MOVE, MoveId.ICE_BEAM], // TM
+      [RELEARN_MOVE, MoveId.BLIZZARD], // TM
       [1, MoveId.TACKLE],
       [10, MoveId.EMBER],
       [10, MoveId.WATER_GUN],
