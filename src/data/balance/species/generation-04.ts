@@ -9824,6 +9824,10 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       1: AbilityId.FILTER,
     },
     levelMoves: [
+      [RELEARN_MOVE, MoveId.FLAMETHROWER], // TM
+      [RELEARN_MOVE, MoveId.FIRE_BLAST], // TM
+      [RELEARN_MOVE, MoveId.EARTH_POWER], // TM
+      [RELEARN_MOVE, MoveId.FLAME_CHARGE], // TM
       [1, MoveId.LEER],
       [1, MoveId.FIRE_SPIN],
       [1, MoveId.FIRE_FANG],
