@@ -8980,6 +8980,9 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.MYCELIUM_MIGHT,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.GIGA_DRAIN], // TM
+      [RELEARN_MOVE, MoveId.SLUDGE_BOMB], // TM
+      [RELEARN_MOVE, MoveId.ENERGY_BALL], // TM
       [1, MoveId.ABSORB],
       [1, MoveId.ASTONISH],
       [4, MoveId.GROWTH],
@@ -9121,6 +9124,8 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.COMMON,
     passives: AbilityId.POISON_HEAL,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.SLUDGE_WAVE], // TM
+      [RELEARN_MOVE, MoveId.SHADOW_BALL], // TM
       [1, MoveId.ABSORB],
       [1, MoveId.BUBBLE],
       [1, MoveId.WATER_SPORT],
@@ -9282,6 +9287,9 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     eggTier: EggTier.RARE,
     passives: AbilityId.MULTISCALE,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.LIQUIDATION], // TM
+      [RELEARN_MOVE, MoveId.BOUNCE], // TM
+      [RELEARN_MOVE, MoveId.PLAY_ROUGH], // TM
       [1, MoveId.POUND],
       [1, MoveId.WATER_SPORT],
       [1, MoveId.PLAY_NICE],
@@ -9391,8 +9399,11 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     starterCost: 3,
     evolutions: [new SpeciesEvolution({ speciesId: SpeciesId.GALVANTULA, level: 28 })],
     eggTier: EggTier.COMMON,
-    passives: AbilityId.TRANSISTOR,
+    passives: AbilityId.TINTED_LENS,
     levelMoves: [
+      [RELEARN_MOVE, MoveId.CHARGE_BEAM], // TM
+      [RELEARN_MOVE, MoveId.THUNDER], // TM
+      [RELEARN_MOVE, MoveId.BUG_BUZZ], // TM
       [1, MoveId.ABSORB],
       [1, MoveId.SPIDER_WEB],
       [1, MoveId.FURY_CUTTER],
@@ -9496,7 +9507,7 @@ export function initGenerationFive(): SpeciesDataMapConfig {
     }),
     starter: SpeciesId.JOLTIK,
     evolutions: [],
-    passives: AbilityId.TRANSISTOR,
+    passives: AbilityId.TINTED_LENS,
     levelMoves: [
       [EVOLVE_MOVE, MoveId.STICKY_WEB],
       [1, MoveId.ABSORB],

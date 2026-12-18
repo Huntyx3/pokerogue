@@ -15,6 +15,7 @@ import { AbilityId } from "#enums/ability-id";
 import { EggTier } from "#enums/egg-type";
 //import { FormChangeItem } from "#enums/form-change-item";
 import { MoveId } from "#enums/move-id";
+import { NATURE_PHYS, NATURE_SPEC } from "#enums/nature";
 import { PokemonType } from "#enums/pokemon-type";
 import { SpeciesFormKey } from "#enums/species-form-key";
 import { SpeciesId } from "#enums/species-id";
@@ -11178,7 +11179,11 @@ export function initGenerationThree(): SpeciesDataMapConfig {
         preFormKey: "",
         evoFormKey: SpeciesFormKey.MEGA,
         trigger: new SpeciesFormChangeTimeOfDayTrigger(TimeOfDay.DAWN, TimeOfDay.DAY, TimeOfDay.DUSK, TimeOfDay.NIGHT),
-        conditions: [new SpeciesFormChangeCondition(p => p.level >= 46)],
+        conditions: [
+          new SpeciesFormChangeCondition(
+            p => p.level >= 46 && p.moveset.filter(m => m.moveId === MoveId.PLAY_ROUGH).length > 0,
+          ),
+        ],
       }),
       new SpeciesFormChange({
         speciesId: SpeciesId.ABSOL,
@@ -11196,6 +11201,8 @@ export function initGenerationThree(): SpeciesDataMapConfig {
     },
     levelMoves: [
       [RELEARN_MOVE, MoveId.PLAY_ROUGH], // TM
+      [RELEARN_MOVE, MoveId.ASSURANCE], // TM
+      [RELEARN_MOVE, MoveId.SHADOW_CLAW], // TM
       [RELEARN_MOVE, MoveId.CONFUSE_RAY],
       [RELEARN_MOVE, MoveId.KNOCK_OFF],
       [RELEARN_MOVE, MoveId.SHADOW_SNEAK],
@@ -11838,12 +11845,12 @@ export function initGenerationThree(): SpeciesDataMapConfig {
       new SpeciesEvolution({
         speciesId: SpeciesId.HUNTAIL,
         level: 30,
-        condition: { key: EvoCondKey.MOVE, move: MoveId.EARTHQUAKE },
+        condition: { key: EvoCondKey.NATURE, nature: NATURE_PHYS },
       }),
       new SpeciesEvolution({
         speciesId: SpeciesId.GOREBYSS,
         level: 30,
-        condition: { key: EvoCondKey.MOVE, move: MoveId.GIGA_DRAIN },
+        condition: { key: EvoCondKey.NATURE, nature: NATURE_SPEC },
       }),
     ],
     eggTier: EggTier.COMMON,
