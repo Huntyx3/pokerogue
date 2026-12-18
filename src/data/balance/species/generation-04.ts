@@ -7078,7 +7078,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
     starterCost: 2,
     evolutions: [new SpeciesEvolution({ speciesId: SpeciesId.ABOMASNOW, level: 30 })],
     eggTier: EggTier.COMMON,
-    passives: AbilityId.SNOW_CLOAK,
+    passives: AbilityId.ICE_BODY,
     levelMoves: [
       [RELEARN_MOVE, MoveId.TRAILBLAZE], // TM
       [RELEARN_MOVE, MoveId.SWORDS_DANCE], // TM
@@ -7243,7 +7243,7 @@ export function initGenerationFour(): SpeciesDataMapConfig {
       }),
     ],
     passives: {
-      0: AbilityId.SNOW_CLOAK,
+      0: AbilityId.ICE_BODY,
       1: AbilityId.GRASSY_SURGE,
     },
     levelMoves: [
